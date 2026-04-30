@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Main" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:sd2="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:snm="clr-namespace:System.Net.Mail;assembly=System.Net.Mail" xmlns:this="clr-namespace:" xmlns:ue="clr-namespace:UiPath.Excel;assembly=UiPath.Excel.Activities" xmlns:ueab="clr-namespace:UiPath.Excel.Activities.Business;assembly=UiPath.Excel.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:umae="clr-namespace:UiPath.Mail.Activities.Enums;assembly=UiPath.Mail.Activities" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.Mail.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:sd2="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:snm="clr-namespace:System.Net.Mail;assembly=System.Net.Mail" xmlns:this="clr-namespace:" xmlns:ue="clr-namespace:UiPath.Excel;assembly=UiPath.Excel.Activities" xmlns:ueab="clr-namespace:UiPath.Excel.Activities.Business;assembly=UiPath.Excel.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:umae="clr-namespace:UiPath.Mail.Activities.Enums;assembly=UiPath.Mail.Activities" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.Mail.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="UiPathEventConnector" Type="InArgument(x:String)" />
     <x:Property Name="UiPathEvent" Type="InArgument(x:String)" />
@@ -310,7 +310,7 @@
       <x:Boolean x:Key="ShouldExpandAll">True</x:Boolean>
     </scg:Dictionary>
   </sap:WorkflowViewStateService.ViewState>
-  <Sequence sap:VirtualizedContainerService.HintSize="1121,22505" sap2010:WorkflowViewState.IdRef="Sequence_161">
+  <Sequence sap:VirtualizedContainerService.HintSize="1108,23785" sap2010:WorkflowViewState.IdRef="Sequence_1697">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="cheminDevisPDF" />
       <Variable x:TypeArguments="x:String" Name="cheminDevisExcel" />
@@ -339,7 +339,7 @@
       <Variable x:TypeArguments="x:String" Name="ocrText" />
       <Variable x:TypeArguments="ui:Image" Name="imageInput" />
       <Variable x:TypeArguments="ui:Image" Name="placeholderImage" />
-      <Variable x:TypeArguments="x:String" Name="placeholderIn" />
+      <Variable x:TypeArguments="s:Object[]" Name="placeholderIn" />
       <Variable x:TypeArguments="x:String" Name="Produits_mm" />
       <Variable x:TypeArguments="sd2:DataTable" Name="dtSynonymes" />
       <Variable x:TypeArguments="x:Int32" Name="nbMatches" />
@@ -358,8 +358,8 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:ManualTrigger Result="{x:Null}" DisplayName="Manual Trigger" sap:VirtualizedContainerService.HintSize="870,79" sap2010:WorkflowViewState.IdRef="ManualTrigger_5" />
-    <ui:GetOutlookMailMessages Filter="{x:Null}" FilterByMessageIds="{x:Null}" Messages="{x:Null}" TimeoutMS="{x:Null}" Account="ala.fredj1@outlook.com" ConnectionMode="LegacyConfiguration" DisplayName="Get Outlook Desktop Mail Messages" GetAttachements="False" sap:VirtualizedContainerService.HintSize="870,123" sap2010:WorkflowViewState.IdRef="GetOutlookMailMessages_7" MailFolder="Boîte de réception" MarkAsRead="False" OnlyUnreadMessages="True" OrderByDate="NewestFirst" Top="10" UseISConnection="False">
+    <ui:ManualTrigger Result="{x:Null}" DisplayName="Manual Trigger" sap:VirtualizedContainerService.HintSize="1108,79" sap2010:WorkflowViewState.IdRef="ManualTrigger_24" />
+    <ui:GetOutlookMailMessages Filter="{x:Null}" FilterByMessageIds="{x:Null}" TimeoutMS="{x:Null}" Account="ala.fredj1@outlook.com" ConnectionMode="LegacyConfiguration" DisplayName="Get Outlook Desktop Mail Messages" GetAttachements="False" sap:VirtualizedContainerService.HintSize="1108,123" sap2010:WorkflowViewState.IdRef="GetOutlookMailMessages_26" MailFolder="Boîte de réception" MarkAsRead="False" Messages="[emails]" OnlyUnreadMessages="True" OrderByDate="NewestFirst" Top="10" UseISConnection="False">
       <ui:GetOutlookMailMessages.ConnectionDetailsBackupSlot>
         <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="{x:Null}">
           <usau:BackupSlot.BackupValues>
@@ -368,939 +368,962 @@
         </usau:BackupSlot>
       </ui:GetOutlookMailMessages.ConnectionDetailsBackupSlot>
     </ui:GetOutlookMailMessages>
-    <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="870,123" sap2010:WorkflowViewState.IdRef="WriteLine_76" />
-    <ueab:ExcelApplicationCard DisplayName="Use Excel File" sap:VirtualizedContainerService.HintSize="870,450" sap2010:WorkflowViewState.IdRef="ExcelApplicationCard_6" ResizeWindow="None" WorkbookPath="[System.IO.Path.Combine(Environment.CurrentDirectory, &quot;Data&quot;, &quot;produits_designation_mm.xlsx&quot;)]">
-      <ueab:ExcelApplicationCard.Body>
-        <ActivityAction x:TypeArguments="ue:IWorkbookQuickHandle">
+    <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="1108,123" sap2010:WorkflowViewState.IdRef="WriteLine_371" Text="Starting workflow" />
+    <ueab:ExcelProcessScopeX DisplayAlerts="{x:Null}" ExistingProcessAction="{x:Null}" FileConflictResolution="{x:Null}" LaunchMethod="{x:Null}" LaunchTimeout="{x:Null}" MacroSettings="{x:Null}" ProcessMode="{x:Null}" ShowExcelWindow="{x:Null}" DisplayName="Use Excel Process Scope for produits_designation_mm.xlsx" sap:VirtualizedContainerService.HintSize="1108,580" sap2010:WorkflowViewState.IdRef="ExcelProcessScopeX_37">
+      <ueab:ExcelProcessScopeX.Body>
+        <ActivityAction x:TypeArguments="ui:IExcelProcess">
           <ActivityAction.Argument>
-            <DelegateInArgument x:TypeArguments="ue:IWorkbookQuickHandle" Name="Excel" />
+            <DelegateInArgument x:TypeArguments="ui:IExcelProcess" Name="ExcelProcessScopeTag" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,221" sap2010:WorkflowViewState.IdRef="Sequence_134">
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="486,501" sap2010:WorkflowViewState.IdRef="Sequence_1617">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ueab:ReadRangeX DisplayName="Read Range" sap:VirtualizedContainerService.HintSize="416,161" sap2010:WorkflowViewState.IdRef="ReadRangeX_6" Range="[Excel.Sheet(&quot;Produits_mm&quot;)]" SaveTo="[dtProduits]" VisibleOnly="False" />
+            <ueab:ExcelApplicationCard CreateNewFile="False" DisplayName="Use Excel File for produits_designation_mm.xlsx" sap:VirtualizedContainerService.HintSize="452,441" sap2010:WorkflowViewState.IdRef="ExcelApplicationCard_45" ResizeWindow="None" WorkbookPath="[System.IO.Path.Combine(Environment.CurrentDirectory, &quot;Data&quot;, &quot;produits_designation_mm.xlsx&quot;)]">
+              <ueab:ExcelApplicationCard.Body>
+                <ActivityAction x:TypeArguments="ue:IWorkbookQuickHandle">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="ue:IWorkbookQuickHandle" Name="Excel" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,221" sap2010:WorkflowViewState.IdRef="Sequence_1616">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ueab:ReadRangeX DisplayName="Read Range" sap:VirtualizedContainerService.HintSize="416,161" sap2010:WorkflowViewState.IdRef="ReadRangeX_44" Range="[Excel.Sheet(&quot;Sheet1&quot;)]" SaveTo="[dtProduits]" VisibleOnly="False" />
+                  </Sequence>
+                </ActivityAction>
+              </ueab:ExcelApplicationCard.Body>
+            </ueab:ExcelApplicationCard>
           </Sequence>
         </ActivityAction>
-      </ueab:ExcelApplicationCard.Body>
-    </ueab:ExcelApplicationCard>
-    <ueab:ExcelApplicationCard DisplayName="Use Excel File" sap:VirtualizedContainerService.HintSize="870,450" sap2010:WorkflowViewState.IdRef="ExcelApplicationCard_7" ResizeWindow="None" WorkbookPath="[System.IO.Path.Combine(Environment.CurrentDirectory, &quot;Data&quot;, &quot;synonymes_verre.xlsx&quot;)]">
-      <ueab:ExcelApplicationCard.Body>
-        <ActivityAction x:TypeArguments="ue:IWorkbookQuickHandle">
+      </ueab:ExcelProcessScopeX.Body>
+    </ueab:ExcelProcessScopeX>
+    <ueab:ExcelProcessScopeX DisplayAlerts="{x:Null}" ExistingProcessAction="{x:Null}" FileConflictResolution="{x:Null}" LaunchMethod="{x:Null}" LaunchTimeout="{x:Null}" MacroSettings="{x:Null}" ProcessMode="{x:Null}" ShowExcelWindow="{x:Null}" DisplayName="Use Excel Process Scope for synonymes_verre.xlsx" sap:VirtualizedContainerService.HintSize="1108,580" sap2010:WorkflowViewState.IdRef="ExcelProcessScopeX_38">
+      <ueab:ExcelProcessScopeX.Body>
+        <ActivityAction x:TypeArguments="ui:IExcelProcess">
           <ActivityAction.Argument>
-            <DelegateInArgument x:TypeArguments="ue:IWorkbookQuickHandle" Name="Excel" />
+            <DelegateInArgument x:TypeArguments="ui:IExcelProcess" Name="ExcelProcessScopeTag" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,221" sap2010:WorkflowViewState.IdRef="Sequence_169">
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="486,501" sap2010:WorkflowViewState.IdRef="Sequence_1619">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ueab:ReadRangeX DisplayName="Read Range" sap:VirtualizedContainerService.HintSize="416,161" sap2010:WorkflowViewState.IdRef="ReadRangeX_7" Range="[Excel.Sheet(&quot;Synonymes_verre&quot;)]" SaveTo="[dtSynonymes]" />
+            <ueab:ExcelApplicationCard DisplayName="Use Excel File" sap:VirtualizedContainerService.HintSize="452,441" sap2010:WorkflowViewState.IdRef="ExcelApplicationCard_46" ResizeWindow="None" WorkbookPath="synonymes_verre.xlsx">
+              <ueab:ExcelApplicationCard.Body>
+                <ActivityAction x:TypeArguments="ue:IWorkbookQuickHandle">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="ue:IWorkbookQuickHandle" Name="Excel" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,221" sap2010:WorkflowViewState.IdRef="Sequence_1618">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ueab:ReadRangeX DisplayName="Read Range" sap:VirtualizedContainerService.HintSize="416,161" sap2010:WorkflowViewState.IdRef="ReadRangeX_45" Range="[Excel.Sheet(&quot;Sheet1&quot;)]" SaveTo="[dtSynonymes]" />
+                  </Sequence>
+                </ActivityAction>
+              </ueab:ExcelApplicationCard.Body>
+            </ueab:ExcelApplicationCard>
           </Sequence>
         </ActivityAction>
-      </ueab:ExcelApplicationCard.Body>
-    </ueab:ExcelApplicationCard>
-    <ui:ForEach x:TypeArguments="snm:MailMessage" CurrentIndex="{x:Null}" DisplayName="For Each currentMailMessage" sap:VirtualizedContainerService.HintSize="870,21257" sap2010:WorkflowViewState.IdRef="ForEach`1_9" Values="[emails]">
+      </ueab:ExcelProcessScopeX.Body>
+    </ueab:ExcelProcessScopeX>
+    <ui:ForEach x:TypeArguments="snm:MailMessage" CurrentIndex="{x:Null}" DisplayName="For Each currentMailMessage" sap:VirtualizedContainerService.HintSize="1108,22416" sap2010:WorkflowViewState.IdRef="ForEach`1_28" Values="[emails]">
       <ui:ForEach.Body>
         <ActivityAction x:TypeArguments="snm:MailMessage">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="snm:MailMessage" Name="currentMailMessage" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="868,21135" sap2010:WorkflowViewState.IdRef="Sequence_160">
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="1106,22317" sap2010:WorkflowViewState.IdRef="Sequence_1696">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <If Condition="[currentMailMessage.Subject.ToUpper().Contains(&quot;CONFIRMATION COMMANDE&quot;)]" DisplayName="If" sap:VirtualizedContainerService.HintSize="834,21075" sap2010:WorkflowViewState.IdRef="If_38">
+            <If Condition="[(&#xD;&#xA;currentMailMessage.Subject.ToLower.Contains(&quot;commande&quot;) OrElse&#xD;&#xA;currentMailMessage.Subject.ToLower.Contains(&quot;demande devis&quot;) OrElse&#xD;&#xA;currentMailMessage.Subject.ToLower.Contains(&quot;demande de devis&quot;) OrElse&#xD;&#xA;currentMailMessage.Subject.ToLower.Contains(&quot;devis&quot;) OrElse&#xD;&#xA;currentMailMessage.Subject.ToLower.Contains(&quot;prix&quot;) OrElse&#xD;&#xA;currentMailMessage.Body.ToLower.Contains(&quot;je souhaite commander&quot;) OrElse&#xD;&#xA;currentMailMessage.Body.ToLower.Contains(&quot;je veux commander&quot;) OrElse&#xD;&#xA;currentMailMessage.Body.ToLower.Contains(&quot;demande de devis&quot;) OrElse&#xD;&#xA;currentMailMessage.Body.ToLower.Contains(&quot;demande devis&quot;) OrElse&#xD;&#xA;currentMailMessage.Body.ToLower.Contains(&quot;devis&quot;) OrElse&#xD;&#xA;(&#xD;&#xA;currentMailMessage.Body.ToLower.Contains(&quot;hauteur&quot;) AndAlso&#xD;&#xA;currentMailMessage.Body.ToLower.Contains(&quot;largeur&quot;) AndAlso&#xD;&#xA;(&#xD;&#xA;currentMailMessage.Body.ToLower.Contains(&quot;épaisseur&quot;) OrElse&#xD;&#xA;currentMailMessage.Body.ToLower.Contains(&quot;epaisseur&quot;)&#xD;&#xA;)&#xD;&#xA;)&#xD;&#xA;) AndAlso&#xD;&#xA;Not currentMailMessage.From.Address.ToLower.Contains(&quot;no-reply&quot;) AndAlso&#xD;&#xA;Not currentMailMessage.From.Address.ToLower.Contains(&quot;microsoft&quot;) AndAlso&#xD;&#xA;Not currentMailMessage.From.Address.ToLower.Contains(&quot;notification&quot;) AndAlso&#xD;&#xA;Not currentMailMessage.From.Address.ToLower.Contains(&quot;newsletter&quot;)]" DisplayName="If" sap:VirtualizedContainerService.HintSize="1072,22257" sap2010:WorkflowViewState.IdRef="If_354">
               <If.Then>
-                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="832,257" sap2010:WorkflowViewState.IdRef="Sequence_136">
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="1070,506" sap2010:WorkflowViewState.IdRef="Sequence_1624">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="798,197" sap2010:WorkflowViewState.IdRef="Sequence_135">
+                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="1036,446" sap2010:WorkflowViewState.IdRef="Sequence_1623">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="WriteLine_77" Text="Confirmation client détectée" />
+                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="518,363" sap2010:WorkflowViewState.IdRef="Sequence_1622">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="484,280" sap2010:WorkflowViewState.IdRef="Sequence_1621">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,197" sap2010:WorkflowViewState.IdRef="Sequence_1620">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="WriteLine_372" Text="Confirmation client détectée" />
+                        </Sequence>
+                      </Sequence>
+                    </Sequence>
                   </Sequence>
                 </Sequence>
               </If.Then>
               <If.Else>
-                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="832,20688" sap2010:WorkflowViewState.IdRef="Sequence_159">
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="1070,21621" sap2010:WorkflowViewState.IdRef="Sequence_1695">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="798,20628" sap2010:WorkflowViewState.IdRef="Sequence_158">
+                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="1036,21561" sap2010:WorkflowViewState.IdRef="Sequence_1694">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <If Condition="[currentMailMessage.Subject.ToUpper().Contains(&quot;CONFIRMATION PRODUCTION&quot;)]" DisplayName="If" sap:VirtualizedContainerService.HintSize="764,20545" sap2010:WorkflowViewState.IdRef="If_37">
-                      <If.Then>
-                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="762,257" sap2010:WorkflowViewState.IdRef="Sequence_138">
+                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="1002,21478" sap2010:WorkflowViewState.IdRef="Sequence_1693">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="968,21395" sap2010:WorkflowViewState.IdRef="Sequence_1692">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="934,21312" sap2010:WorkflowViewState.IdRef="Sequence_1691">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="728,197" sap2010:WorkflowViewState.IdRef="Sequence_137">
-                            <sap:WorkflowViewStateService.ViewState>
-                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                              </scg:Dictionary>
-                            </sap:WorkflowViewStateService.ViewState>
-                            <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="WriteLine_78" Text="Confirmation production détectée" />
-                          </Sequence>
-                        </Sequence>
-                      </If.Then>
-                      <If.Else>
-                        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="762,20158" sap2010:WorkflowViewState.IdRef="Sequence_157">
-                          <sap:WorkflowViewStateService.ViewState>
-                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                            </scg:Dictionary>
-                          </sap:WorkflowViewStateService.ViewState>
-                          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="728,20098" sap2010:WorkflowViewState.IdRef="Sequence_156">
-                            <sap:WorkflowViewStateService.ViewState>
-                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                              </scg:Dictionary>
-                            </sap:WorkflowViewStateService.ViewState>
-                            <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="694,123" sap2010:WorkflowViewState.IdRef="WriteLine_79" Text="Nouvelle commande détectée" />
-                            <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="694,175" sap2010:WorkflowViewState.IdRef="Assign_76">
-                              <Assign.To>
-                                <OutArgument x:TypeArguments="x:String">[emailSubject]</OutArgument>
-                              </Assign.To>
-                              <Assign.Value>
-                                <InArgument x:TypeArguments="x:String">[currentMailMessage.Subject]</InArgument>
-                              </Assign.Value>
-                            </Assign>
-                            <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="694,175" sap2010:WorkflowViewState.IdRef="Assign_77">
-                              <Assign.To>
-                                <OutArgument x:TypeArguments="x:String">[emailBody]</OutArgument>
-                              </Assign.To>
-                              <Assign.Value>
-                                <InArgument x:TypeArguments="x:String">[currentMailMessage.Body]</InArgument>
-                              </Assign.Value>
-                            </Assign>
-                            <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Folder" sap:VirtualizedContainerService.HintSize="694,123" sap2010:WorkflowViewState.IdRef="CreateDirectory_6" Path="[Path.Combine(Environment.CurrentDirectory, &quot;Attachments&quot;)]" />
-                            <ui:SaveMailAttachments Attachments="{x:Null}" ResourceAttachments="{x:Null}" DisplayName="Save Email Attachments" ExcludeInlineAttachments="False" FolderPath="[Path.Combine(Environment.CurrentDirectory, &quot;Attachments&quot;)]" sap:VirtualizedContainerService.HintSize="694,227" sap2010:WorkflowViewState.IdRef="SaveMailAttachments_6" Message="[currentMailMessage]" OverwriteExisting="False" />
-                            <ui:ForEachFileX DisplayName="For Each File in Folder" Folder="[Path.Combine(Environment.CurrentDirectory, &quot;Attachments&quot;)]" sap:VirtualizedContainerService.HintSize="694,2157" sap2010:WorkflowViewState.IdRef="ForEachFileX_6" IncludeSubDirectories="False" OrderBy="NameAscFirst" SkipFolderWithoutPermission="False">
-                              <ui:ForEachFileX.Body>
-                                <ActivityAction x:TypeArguments="si:FileInfo, x:Int32">
-                                  <ActivityAction.Argument1>
-                                    <DelegateInArgument x:TypeArguments="si:FileInfo" Name="CurrentFile" />
-                                  </ActivityAction.Argument1>
-                                  <ActivityAction.Argument2>
-                                    <DelegateInArgument x:TypeArguments="x:Int32" Name="CurrentIndex" />
-                                  </ActivityAction.Argument2>
-                                  <Sequence DisplayName="" sap:VirtualizedContainerService.HintSize="660,1860" sap2010:WorkflowViewState.IdRef="Sequence_146">
+                          <If Condition="[currentMailMessage.Subject.ToUpper().Contains(&quot;CONFIRMATION PRODUCTION&quot;)]" DisplayName="If" sap:VirtualizedContainerService.HintSize="900,21229" sap2010:WorkflowViewState.IdRef="If_353">
+                            <If.Then>
+                              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="898,340" sap2010:WorkflowViewState.IdRef="Sequence_1627">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="864,280" sap2010:WorkflowViewState.IdRef="Sequence_1626">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,197" sap2010:WorkflowViewState.IdRef="Sequence_1625">
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
-                                    <If Condition="[CurrentFile.FullName.ToLower().EndsWith(&quot;.pdf&quot;)]" DisplayName="If" sap:VirtualizedContainerService.HintSize="626,1800" sap2010:WorkflowViewState.IdRef="If_34">
-                                      <If.Then>
-                                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="624,661" sap2010:WorkflowViewState.IdRef="Sequence_140">
-                                          <sap:WorkflowViewStateService.ViewState>
-                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                            </scg:Dictionary>
-                                          </sap:WorkflowViewStateService.ViewState>
-                                          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="590,601" sap2010:WorkflowViewState.IdRef="Sequence_139">
+                                    <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="WriteLine_373" Text="Confirmation production détectée" />
+                                  </Sequence>
+                                </Sequence>
+                              </Sequence>
+                            </If.Then>
+                            <If.Else>
+                              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="898,20759" sap2010:WorkflowViewState.IdRef="Sequence_1690">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="864,20699" sap2010:WorkflowViewState.IdRef="Sequence_1689">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="830,20616" sap2010:WorkflowViewState.IdRef="Sequence_1688">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="796,123" sap2010:WorkflowViewState.IdRef="WriteLine_374" Text="Nouvelle commande détectée" />
+                                    <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="796,175" sap2010:WorkflowViewState.IdRef="Assign_723">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[emailSubject]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[currentMailMessage.Subject]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="796,175" sap2010:WorkflowViewState.IdRef="Assign_724">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="s:Object[]">[placeholderIn]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="s:Object[]">[New Object() {}]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="796,175" sap2010:WorkflowViewState.IdRef="Assign_725">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[emailBody]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[currentMailMessage.Body]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Folder" sap:VirtualizedContainerService.HintSize="796,123" sap2010:WorkflowViewState.IdRef="CreateDirectory_27" Path="[Path.Combine(Environment.CurrentDirectory, &quot;Attachments&quot;)]" />
+                                    <ui:SaveMailAttachments Attachments="{x:Null}" ResourceAttachments="{x:Null}" DisplayName="Save Email Attachments" ExcludeInlineAttachments="False" FolderPath="[Path.Combine(Environment.CurrentDirectory, &quot;Attachments&quot;)]" sap:VirtualizedContainerService.HintSize="796,227" sap2010:WorkflowViewState.IdRef="SaveMailAttachments_25" Message="[currentMailMessage]" OverwriteExisting="False" />
+                                    <ui:ForEachFileX DisplayName="For Each File in Folder" Folder="[Path.Combine(Environment.CurrentDirectory, &quot;Attachments&quot;)]" sap:VirtualizedContainerService.HintSize="796,2572" sap2010:WorkflowViewState.IdRef="ForEachFileX_25" IncludeSubDirectories="False" OrderBy="NameAscFirst" SkipFolderWithoutPermission="False">
+                                      <ui:ForEachFileX.Body>
+                                        <ActivityAction x:TypeArguments="si:FileInfo, x:Int32">
+                                          <ActivityAction.Argument1>
+                                            <DelegateInArgument x:TypeArguments="si:FileInfo" Name="CurrentFile" />
+                                          </ActivityAction.Argument1>
+                                          <ActivityAction.Argument2>
+                                            <DelegateInArgument x:TypeArguments="x:Int32" Name="CurrentIndex" />
+                                          </ActivityAction.Argument2>
+                                          <Sequence DisplayName="" sap:VirtualizedContainerService.HintSize="762,2275" sap2010:WorkflowViewState.IdRef="Sequence_1642">
                                             <sap:WorkflowViewStateService.ViewState>
                                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                               </scg:Dictionary>
                                             </sap:WorkflowViewStateService.ViewState>
-                                            <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="486,352" sap2010:WorkflowViewState.IdRef="CommentOut_1">
-                                              <ui:CommentOut.Body>
-                                                <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,241" sap2010:WorkflowViewState.IdRef="Sequence_162">
-                                                  <sap:WorkflowViewStateService.ViewState>
-                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                    </scg:Dictionary>
-                                                  </sap:WorkflowViewStateService.ViewState>
-                                                  <ui:ReadPDFWithOCR DegreeOfParallelism="-1" DisplayName="Read PDF With OCR" FileName="[CurrentFile.FullName]" sap:VirtualizedContainerService.HintSize="416,181" sap2010:WorkflowViewState.IdRef="ReadPDFWithOCR_6" ImageDpi="150" Range="All" Text="[ocrText]">
-                                                    <ui:ReadPDFWithOCR.OCREngine>
-                                                      <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
-                                                        <ActivityFunc.Argument>
-                                                          <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
-                                                        </ActivityFunc.Argument>
-                                                      </ActivityFunc>
-                                                    </ui:ReadPDFWithOCR.OCREngine>
-                                                  </ui:ReadPDFWithOCR>
-                                                </Sequence>
-                                              </ui:CommentOut.Body>
-                                            </ui:CommentOut>
-                                            <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="486,166" sap2010:WorkflowViewState.IdRef="Assign_78">
-                                              <Assign.To>
-                                                <OutArgument x:TypeArguments="x:String">[emailBody]</OutArgument>
-                                              </Assign.To>
-                                              <Assign.Value>
-                                                <InArgument x:TypeArguments="x:String">[emailBody &amp; Environment.NewLine &amp; ocrText]</InArgument>
-                                              </Assign.Value>
-                                            </Assign>
-                                          </Sequence>
-                                        </Sequence>
-                                      </If.Then>
-                                      <If.Else>
-                                        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="624,1009" sap2010:WorkflowViewState.IdRef="Sequence_145">
-                                          <sap:WorkflowViewStateService.ViewState>
-                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                            </scg:Dictionary>
-                                          </sap:WorkflowViewStateService.ViewState>
-                                          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="590,949" sap2010:WorkflowViewState.IdRef="Sequence_144">
-                                            <sap:WorkflowViewStateService.ViewState>
-                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                              </scg:Dictionary>
-                                            </sap:WorkflowViewStateService.ViewState>
-                                            <If Condition="[(CurrentFile.FullName.ToLower().EndsWith(&quot;.jpg&quot;)) OrElse (CurrentFile.FullName.ToLower().EndsWith(&quot;.jpeg&quot;)) OrElse (CurrentFile.FullName.ToLower().EndsWith(&quot;.png&quot;))]" DisplayName="If" sap:VirtualizedContainerService.HintSize="556,866" sap2010:WorkflowViewState.IdRef="If_33">
+                                            <If Condition="[CurrentFile.FullName.ToLower().EndsWith(&quot;.pdf&quot;)]" DisplayName="If" sap:VirtualizedContainerService.HintSize="728,2215" sap2010:WorkflowViewState.IdRef="If_340">
                                               <If.Then>
-                                                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="554,646" sap2010:WorkflowViewState.IdRef="Sequence_142">
+                                                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="726,827" sap2010:WorkflowViewState.IdRef="Sequence_1632">
                                                   <sap:WorkflowViewStateService.ViewState>
                                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                     </scg:Dictionary>
                                                   </sap:WorkflowViewStateService.ViewState>
-                                                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="520,586" sap2010:WorkflowViewState.IdRef="Sequence_141">
+                                                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="692,767" sap2010:WorkflowViewState.IdRef="Sequence_1631">
                                                     <sap:WorkflowViewStateService.ViewState>
                                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                       </scg:Dictionary>
                                                     </sap:WorkflowViewStateService.ViewState>
-                                                    <ui:LoadImage DisplayName="Load Image" FileName="[CurrentFile.FullName]" sap:VirtualizedContainerService.HintSize="486,118" sap2010:WorkflowViewState.IdRef="LoadImage_6" Image="[placeholderImage]" />
-                                                    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="486,219" sap2010:WorkflowViewState.IdRef="CommentOut_2">
-                                                      <ui:CommentOut.Body>
-                                                        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,108" sap2010:WorkflowViewState.IdRef="Sequence_163">
+                                                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="554,684" sap2010:WorkflowViewState.IdRef="Sequence_1630">
+                                                      <sap:WorkflowViewStateService.ViewState>
+                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                        </scg:Dictionary>
+                                                      </sap:WorkflowViewStateService.ViewState>
+                                                      <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="520,435" sap2010:WorkflowViewState.IdRef="CommentOut_39">
+                                                        <ui:CommentOut.Body>
+                                                          <Sequence sap:VirtualizedContainerService.HintSize="484,324" sap2010:WorkflowViewState.IdRef="Sequence_1629">
+                                                            <sap:WorkflowViewStateService.ViewState>
+                                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                              </scg:Dictionary>
+                                                            </sap:WorkflowViewStateService.ViewState>
+                                                            <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,264" sap2010:WorkflowViewState.IdRef="Sequence_1628">
+                                                              <sap:WorkflowViewStateService.ViewState>
+                                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                </scg:Dictionary>
+                                                              </sap:WorkflowViewStateService.ViewState>
+                                                              <ui:ReadPDFWithOCR DegreeOfParallelism="-1" DisplayName="Read PDF With OCR" FileName="[CurrentFile.FullName]" sap:VirtualizedContainerService.HintSize="416,181" sap2010:WorkflowViewState.IdRef="ReadPDFWithOCR_25" ImageDpi="150" Range="All" Text="[ocrText]">
+                                                                <ui:ReadPDFWithOCR.OCREngine>
+                                                                  <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                                                                    <ActivityFunc.Argument>
+                                                                      <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                                                                    </ActivityFunc.Argument>
+                                                                  </ActivityFunc>
+                                                                </ui:ReadPDFWithOCR.OCREngine>
+                                                              </ui:ReadPDFWithOCR>
+                                                            </Sequence>
+                                                          </Sequence>
+                                                        </ui:CommentOut.Body>
+                                                      </ui:CommentOut>
+                                                      <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="520,166" sap2010:WorkflowViewState.IdRef="Assign_726">
+                                                        <Assign.To>
+                                                          <OutArgument x:TypeArguments="x:String">[emailBody]</OutArgument>
+                                                        </Assign.To>
+                                                        <Assign.Value>
+                                                          <InArgument x:TypeArguments="x:String">[emailBody &amp; Environment.NewLine &amp; ocrText]</InArgument>
+                                                        </Assign.Value>
+                                                      </Assign>
+                                                    </Sequence>
+                                                  </Sequence>
+                                                </Sequence>
+                                              </If.Then>
+                                              <If.Else>
+                                                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="726,1258" sap2010:WorkflowViewState.IdRef="Sequence_1641">
+                                                  <sap:WorkflowViewStateService.ViewState>
+                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                    </scg:Dictionary>
+                                                  </sap:WorkflowViewStateService.ViewState>
+                                                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="692,1198" sap2010:WorkflowViewState.IdRef="Sequence_1640">
+                                                    <sap:WorkflowViewStateService.ViewState>
+                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                      </scg:Dictionary>
+                                                    </sap:WorkflowViewStateService.ViewState>
+                                                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="658,1115" sap2010:WorkflowViewState.IdRef="Sequence_1639">
+                                                      <sap:WorkflowViewStateService.ViewState>
+                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                        </scg:Dictionary>
+                                                      </sap:WorkflowViewStateService.ViewState>
+                                                      <If Condition="[((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((CurrentFile.FullName.ToLower().EndsWith(&quot;.jpg&quot;))))))))))))))))))))) OrElse ((((((((((((((((((((CurrentFile.FullName.ToLower().EndsWith(&quot;.jpeg&quot;)))))))))))))))))))))))))))))))))))))))))))))))))))))))))) OrElse ((((((((((((((((((((CurrentFile.FullName.ToLower().EndsWith(&quot;.png&quot;))))))))))))))))))))))))))))))))))))))))]" DisplayName="If" sap:VirtualizedContainerService.HintSize="624,1032" sap2010:WorkflowViewState.IdRef="If_339">
+                                                        <If.Then>
+                                                          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="622,812" sap2010:WorkflowViewState.IdRef="Sequence_1637">
+                                                            <sap:WorkflowViewStateService.ViewState>
+                                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                              </scg:Dictionary>
+                                                            </sap:WorkflowViewStateService.ViewState>
+                                                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="588,752" sap2010:WorkflowViewState.IdRef="Sequence_1636">
+                                                              <sap:WorkflowViewStateService.ViewState>
+                                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                </scg:Dictionary>
+                                                              </sap:WorkflowViewStateService.ViewState>
+                                                              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="554,669" sap2010:WorkflowViewState.IdRef="Sequence_1635">
+                                                                <sap:WorkflowViewStateService.ViewState>
+                                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                  </scg:Dictionary>
+                                                                </sap:WorkflowViewStateService.ViewState>
+                                                                <ui:LoadImage DisplayName="Load Image" FileName="[CurrentFile.FullName]" sap:VirtualizedContainerService.HintSize="520,118" sap2010:WorkflowViewState.IdRef="LoadImage_25" Image="[placeholderImage]" />
+                                                                <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="520,302" sap2010:WorkflowViewState.IdRef="CommentOut_40">
+                                                                  <ui:CommentOut.Body>
+                                                                    <Sequence sap:VirtualizedContainerService.HintSize="484,191" sap2010:WorkflowViewState.IdRef="Sequence_1634">
+                                                                      <sap:WorkflowViewStateService.ViewState>
+                                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                        </scg:Dictionary>
+                                                                      </sap:WorkflowViewStateService.ViewState>
+                                                                      <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,131" sap2010:WorkflowViewState.IdRef="Sequence_1633">
+                                                                        <sap:WorkflowViewStateService.ViewState>
+                                                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                          </scg:Dictionary>
+                                                                        </sap:WorkflowViewStateService.ViewState>
+                                                                        <ui:MicrosoftAzureComputerVisionOCR FilterRegion="{x:Null}" Image="{x:Null}" Language="{x:Null}" Output="{x:Null}" PredictionId="{x:Null}" Profile="{x:Null}" Scale="{x:Null}" ApiKey="placeholder" ComputeSkewAngle="False" DisplayName="Microsoft Azure Computer Vision OCR" Endpoint="placeholder" ExtractWords="False" HandwritingRecognition="False" sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="MicrosoftAzureComputerVisionOCR_25" NoopExecution="False" Text="[ocrText]" />
+                                                                      </Sequence>
+                                                                    </Sequence>
+                                                                  </ui:CommentOut.Body>
+                                                                </ui:CommentOut>
+                                                                <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="520,166" sap2010:WorkflowViewState.IdRef="Assign_727">
+                                                                  <Assign.To>
+                                                                    <OutArgument x:TypeArguments="x:String">[emailBody]</OutArgument>
+                                                                  </Assign.To>
+                                                                  <Assign.Value>
+                                                                    <InArgument x:TypeArguments="x:String">[emailBody &amp; Environment.NewLine &amp; ocrText]</InArgument>
+                                                                  </Assign.Value>
+                                                                </Assign>
+                                                              </Sequence>
+                                                            </Sequence>
+                                                          </Sequence>
+                                                        </If.Then>
+                                                        <If.Else>
+                                                          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="622,90" sap2010:WorkflowViewState.IdRef="Sequence_1638">
+                                                            <sap:WorkflowViewStateService.ViewState>
+                                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                              </scg:Dictionary>
+                                                            </sap:WorkflowViewStateService.ViewState>
+                                                          </Sequence>
+                                                        </If.Else>
+                                                      </If>
+                                                    </Sequence>
+                                                  </Sequence>
+                                                </Sequence>
+                                              </If.Else>
+                                            </If>
+                                          </Sequence>
+                                        </ActivityAction>
+                                      </ui:ForEachFileX.Body>
+                                    </ui:ForEachFileX>
+                                    <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="796,175" sap2010:WorkflowViewState.IdRef="Assign_728">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[emailClient]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[currentMailMessage.From.Address]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="796,175" sap2010:WorkflowViewState.IdRef="Assign_729">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[clientNom]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[currentMailMessage.From.DisplayName]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="796,123" sap2010:WorkflowViewState.IdRef="WriteLine_375" Text="[&quot;Client : &quot; &amp; clientNom &amp; &quot; / Email : &quot; &amp; emailClient]" />
+                                    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="796,285" sap2010:WorkflowViewState.IdRef="CommentOut_41">
+                                      <ui:CommentOut.Body>
+                                        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_1698">
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                          <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="WriteLine_376" Text="[emailBody]" />
+                                        </Sequence>
+                                      </ui:CommentOut.Body>
+                                    </ui:CommentOut>
+                                    <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="796,175" sap2010:WorkflowViewState.IdRef="Assign_730">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[hauteur]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[RegularExpressions.Regex.Match(emailBody, "(?i)hauteur\s*[:=]?\s*(\d+)").Groups(1).Value]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="796,175" sap2010:WorkflowViewState.IdRef="Assign_731">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[largeur]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[RegularExpressions.Regex.Match(emailBody, "(?i)largeur\s*[:=]?\s*(\d+)").Groups(1).Value]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="796,175" sap2010:WorkflowViewState.IdRef="Assign_732">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[quantite]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[RegularExpressions.Regex.Match(emailBody, "(?i)(quantité|quantite|qte|qté)\s*[:=]?\s*(\d+)").Groups(2).Value]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="796,175" sap2010:WorkflowViewState.IdRef="Assign_733">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[epaisseur]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[RegularExpressions.Regex.Match(emailBody, "(?i)(épaisseur|epaisseur|ep)\s*[:=]?\s*(\d+)").Groups(2).Value]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="796,175" sap2010:WorkflowViewState.IdRef="Assign_734">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[typeVerre]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[RegularExpressions.Regex.Match(emailBody, "(?i)(type de verre|type verre|verre)\s*[:=]?\s*([A-Za-zÀ-ÿ\s]+)").Groups(2).Value.Trim()]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="796,175" sap2010:WorkflowViewState.IdRef="Assign_735">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:Boolean">[donneesCompletes]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:Boolean">[Not String.IsNullOrWhiteSpace(hauteur) AndAlso Not String.IsNullOrWhiteSpace(largeur) AndAlso Not String.IsNullOrWhiteSpace(quantite) AndAlso Not String.IsNullOrWhiteSpace(typeVerre) AndAlso Not String.IsNullOrWhiteSpace(epaisseur)]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="796,123" sap2010:WorkflowViewState.IdRef="WriteLine_377" Text="[&quot;Hauteur = &quot; &amp; hauteur]" />
+                                    <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="796,123" sap2010:WorkflowViewState.IdRef="WriteLine_378" Text="[&quot;Quantité = &quot; &amp; quantite]" />
+                                    <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="796,123" sap2010:WorkflowViewState.IdRef="WriteLine_379" Text="[&quot;Epaisseur = &quot; &amp; epaisseur]" />
+                                    <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="796,123" sap2010:WorkflowViewState.IdRef="WriteLine_380" Text="[&quot;Type verre = &quot; &amp; typeVerre]" />
+                                    <If Condition="[donneesCompletes]" DisplayName="If" sap:VirtualizedContainerService.HintSize="796,14663" sap2010:WorkflowViewState.IdRef="If_352">
+                                      <If.Then>
+                                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="662,14216" sap2010:WorkflowViewState.IdRef="Sequence_1684">
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="628,14156" sap2010:WorkflowViewState.IdRef="Sequence_1683">
+                                            <sap:WorkflowViewStateService.ViewState>
+                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                              </scg:Dictionary>
+                                            </sap:WorkflowViewStateService.ViewState>
+                                            <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="594,175" sap2010:WorkflowViewState.IdRef="Assign_736">
+                                              <Assign.To>
+                                                <OutArgument x:TypeArguments="x:String">[typeNormalise]</OutArgument>
+                                              </Assign.To>
+                                              <Assign.Value>
+                                                <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                                              </Assign.Value>
+                                            </Assign>
+                                            <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="594,175" sap2010:WorkflowViewState.IdRef="Assign_737">
+                                              <Assign.To>
+                                                <OutArgument x:TypeArguments="x:Int32">[nbMatches]</OutArgument>
+                                              </Assign.To>
+                                              <Assign.Value>
+                                                <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                                              </Assign.Value>
+                                            </Assign>
+                                            <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="594,175" sap2010:WorkflowViewState.IdRef="Assign_738">
+                                              <Assign.To>
+                                                <OutArgument x:TypeArguments="x:Int32">[meilleurScore]</OutArgument>
+                                              </Assign.To>
+                                              <Assign.Value>
+                                                <InArgument x:TypeArguments="x:Int32">[-1]</InArgument>
+                                              </Assign.Value>
+                                            </Assign>
+                                            <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="594,175" sap2010:WorkflowViewState.IdRef="Assign_739">
+                                              <Assign.To>
+                                                <OutArgument x:TypeArguments="x:Boolean">[matchingAmbigu]</OutArgument>
+                                              </Assign.To>
+                                              <Assign.Value>
+                                                <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                                              </Assign.Value>
+                                            </Assign>
+                                            <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="594,175" sap2010:WorkflowViewState.IdRef="Assign_740">
+                                              <Assign.To>
+                                                <OutArgument x:TypeArguments="x:String">[designationsPossibles]</OutArgument>
+                                              </Assign.To>
+                                              <Assign.Value>
+                                                <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                                              </Assign.Value>
+                                            </Assign>
+                                            <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dtSynonymes]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="594,2936" sap2010:WorkflowViewState.IdRef="ForEachRow_44">
+                                              <ui:ForEachRow.Body>
+                                                <ActivityAction x:TypeArguments="sd2:DataRow">
+                                                  <ActivityAction.Argument>
+                                                    <DelegateInArgument x:TypeArguments="sd2:DataRow" Name="CurrentRow" />
+                                                  </ActivityAction.Argument>
+                                                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="592,2754" sap2010:WorkflowViewState.IdRef="Sequence_1661">
+                                                    <sap:WorkflowViewStateService.ViewState>
+                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                      </scg:Dictionary>
+                                                    </sap:WorkflowViewStateService.ViewState>
+                                                    <If Condition="[typeVerre.ToLower().Contains(CurrentRow(&quot;Terme client&quot;).ToString().ToLower())]" DisplayName="If" sap:VirtualizedContainerService.HintSize="558,2694" sap2010:WorkflowViewState.IdRef="If_346">
+                                                      <If.Then>
+                                                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="556,2474" sap2010:WorkflowViewState.IdRef="Sequence_1659">
                                                           <sap:WorkflowViewStateService.ViewState>
                                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                             </scg:Dictionary>
                                                           </sap:WorkflowViewStateService.ViewState>
-                                                          <ui:MicrosoftAzureComputerVisionOCR FilterRegion="{x:Null}" Image="{x:Null}" Language="{x:Null}" Output="{x:Null}" PredictionId="{x:Null}" Profile="{x:Null}" Scale="{x:Null}" ApiKey="placeholder" ComputeSkewAngle="False" DisplayName="Microsoft Azure Computer Vision OCR" Endpoint="placeholder" ExtractWords="False" HandwritingRecognition="False" sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="MicrosoftAzureComputerVisionOCR_6" NoopExecution="False" Text="[ocrText]" />
+                                                          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="522,2414" sap2010:WorkflowViewState.IdRef="Sequence_1658">
+                                                            <sap:WorkflowViewStateService.ViewState>
+                                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                              </scg:Dictionary>
+                                                            </sap:WorkflowViewStateService.ViewState>
+                                                            <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_741">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:Int32">[nbMatches]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:Int32">[nbMatches + 1]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                            <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_742">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:String">[designationsPossibles]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:String">[designationsPossibles &amp; CurrentRow("Désignation métier").ToString() &amp; " | "]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                            <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_743">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:Int32">[scoreActuel]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                            <If Condition="[CurrentRow(&quot;contexte&quot;).ToString().ToLower().Contains(epaisseur.ToLower())]" DisplayName="If" sap:VirtualizedContainerService.HintSize="488,365" sap2010:WorkflowViewState.IdRef="If_341">
+                                                              <If.Then>
+                                                                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="484,136" sap2010:WorkflowViewState.IdRef="Sequence_1644">
+                                                                  <sap:WorkflowViewStateService.ViewState>
+                                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                    </scg:Dictionary>
+                                                                  </sap:WorkflowViewStateService.ViewState>
+                                                                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,76" sap2010:WorkflowViewState.IdRef="Sequence_1643">
+                                                                    <sap:WorkflowViewStateService.ViewState>
+                                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                      </scg:Dictionary>
+                                                                    </sap:WorkflowViewStateService.ViewState>
+                                                                    <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_744">
+                                                                      <Assign.To>
+                                                                        <OutArgument x:TypeArguments="x:Int32">[scoreActuel]</OutArgument>
+                                                                      </Assign.To>
+                                                                      <Assign.Value>
+                                                                        <InArgument x:TypeArguments="x:Int32">[scoreActuel + 30]</InArgument>
+                                                                      </Assign.Value>
+                                                                    </Assign>
+                                                                  </Sequence>
+                                                                </Sequence>
+                                                              </If.Then>
+                                                              <If.Else>
+                                                                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="484,90" sap2010:WorkflowViewState.IdRef="Sequence_1645">
+                                                                  <sap:WorkflowViewStateService.ViewState>
+                                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                    </scg:Dictionary>
+                                                                  </sap:WorkflowViewStateService.ViewState>
+                                                                </Sequence>
+                                                              </If.Else>
+                                                            </If>
+                                                            <If Condition="[((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((emailBody.ToLower().Contains(&quot;trempé&quot;)))))))))))))))))))) OrElse (((((((((((((((((((emailBody.ToLower().Contains(&quot;trempe&quot;))))))))))))))))))))))))))))))))))))))))))))))))))))))))) OrElse (((((((((((((((((((emailBody.ToLower().Contains(&quot;securit&quot;))))))))))))))))))))))))))))))))))))))))))))))))))))))))) OrElse (((((((((((((((((((emailBody.ToLower().Contains(&quot;sécurit&quot;)))))))))))))))))))))))))))))))))))))))]" DisplayName="If" sap:VirtualizedContainerService.HintSize="488,365" sap2010:WorkflowViewState.IdRef="If_343">
+                                                              <If.Then>
+                                                                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="484,136" sap2010:WorkflowViewState.IdRef="Sequence_1650">
+                                                                  <sap:WorkflowViewStateService.ViewState>
+                                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                    </scg:Dictionary>
+                                                                  </sap:WorkflowViewStateService.ViewState>
+                                                                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,76" sap2010:WorkflowViewState.IdRef="Sequence_1649">
+                                                                    <sap:WorkflowViewStateService.ViewState>
+                                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                      </scg:Dictionary>
+                                                                    </sap:WorkflowViewStateService.ViewState>
+                                                                    <If Condition="[((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((CurrentRow(&quot;contexte&quot;).ToString().ToLower().Contains(&quot;securit&quot;)))))))))))))))))))) OrElse (((((((((((((((((((CurrentRow(&quot;contexte&quot;).ToString().ToLower().Contains(&quot;sécurit&quot;))))))))))))))))))))))))))))))))))))))))))))))))))))))))) OrElse (((((((((((((((((((CurrentRow(&quot;contexte&quot;).ToString().ToLower().Contains(&quot;trempe&quot;))))))))))))))))))))))))))))))))))))))))))))))))))))))))) OrElse (((((((((((((((((((CurrentRow(&quot;contexte&quot;).ToString().ToLower().Contains(&quot;trempé&quot;)))))))))))))))))))))))))))))))))))))))]" DisplayName="If" sap:VirtualizedContainerService.HintSize="452,446" sap2010:WorkflowViewState.IdRef="If_342">
+                                                                      <If.Then>
+                                                                        <Sequence sap2010:WorkflowViewState.IdRef="Sequence_1647">
+                                                                          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_1646">
+                                                                            <sap:WorkflowViewStateService.ViewState>
+                                                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                              </scg:Dictionary>
+                                                                            </sap:WorkflowViewStateService.ViewState>
+                                                                            <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_745">
+                                                                              <Assign.To>
+                                                                                <OutArgument x:TypeArguments="x:Int32">[scoreActuel]</OutArgument>
+                                                                              </Assign.To>
+                                                                              <Assign.Value>
+                                                                                <InArgument x:TypeArguments="x:Int32">[scoreActuel + 30]</InArgument>
+                                                                              </Assign.Value>
+                                                                            </Assign>
+                                                                          </Sequence>
+                                                                        </Sequence>
+                                                                      </If.Then>
+                                                                      <If.Else>
+                                                                        <Sequence sap2010:WorkflowViewState.IdRef="Sequence_1648" />
+                                                                      </If.Else>
+                                                                    </If>
+                                                                  </Sequence>
+                                                                </Sequence>
+                                                              </If.Then>
+                                                              <If.Else>
+                                                                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="484,90" sap2010:WorkflowViewState.IdRef="Sequence_1651">
+                                                                  <sap:WorkflowViewStateService.ViewState>
+                                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                    </scg:Dictionary>
+                                                                  </sap:WorkflowViewStateService.ViewState>
+                                                                </Sequence>
+                                                              </If.Else>
+                                                            </If>
+                                                            <If Condition="[((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((emailBody.ToLower().Contains(&quot;clair&quot;)))))))))))))))))))) AndAlso (((((((((((((((((((CurrentRow(&quot;contexte&quot;).ToString().ToLower().Contains(&quot;clair&quot;))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) OrElse ((((((((((((((((((((((((((((((((((((((((((((((((((((((((((emailBody.ToLower().Contains(&quot;bronze&quot;)))))))))))))))))))) AndAlso (((((((((((((((((((CurrentRow(&quot;contexte&quot;).ToString().ToLower().Contains(&quot;bronze&quot;)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) OrElse ((((((((((((((((((((((((((((((((((((((((((((((((((((((((((emailBody.ToLower().Contains(&quot;gris&quot;)))))))))))))))))))) AndAlso (((((((((((((((((((CurrentRow(&quot;contexte&quot;).ToString().ToLower().Contains(&quot;gris&quot;))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))]" DisplayName="If" sap:VirtualizedContainerService.HintSize="488,455" sap2010:WorkflowViewState.IdRef="If_344">
+                                                              <If.Then>
+                                                                <Sequence sap2010:WorkflowViewState.IdRef="Sequence_1653">
+                                                                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_1652">
+                                                                    <sap:WorkflowViewStateService.ViewState>
+                                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                      </scg:Dictionary>
+                                                                    </sap:WorkflowViewStateService.ViewState>
+                                                                    <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_746">
+                                                                      <Assign.To>
+                                                                        <OutArgument x:TypeArguments="x:Int32">[scoreActuel]</OutArgument>
+                                                                      </Assign.To>
+                                                                      <Assign.Value>
+                                                                        <InArgument x:TypeArguments="x:Int32">[scoreActuel + 20]</InArgument>
+                                                                      </Assign.Value>
+                                                                    </Assign>
+                                                                  </Sequence>
+                                                                </Sequence>
+                                                              </If.Then>
+                                                              <If.Else>
+                                                                <Sequence sap2010:WorkflowViewState.IdRef="Sequence_1654" />
+                                                              </If.Else>
+                                                            </If>
+                                                            <If Condition="[scoreActuel &gt; meilleurScore]" DisplayName="If" sap:VirtualizedContainerService.HintSize="488,621" sap2010:WorkflowViewState.IdRef="If_345">
+                                                              <If.Then>
+                                                                <Sequence sap2010:WorkflowViewState.IdRef="Sequence_1656">
+                                                                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,401" sap2010:WorkflowViewState.IdRef="Sequence_1655">
+                                                                    <sap:WorkflowViewStateService.ViewState>
+                                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                      </scg:Dictionary>
+                                                                    </sap:WorkflowViewStateService.ViewState>
+                                                                    <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_747">
+                                                                      <Assign.To>
+                                                                        <OutArgument x:TypeArguments="x:Int32">[meilleurScore]</OutArgument>
+                                                                      </Assign.To>
+                                                                      <Assign.Value>
+                                                                        <InArgument x:TypeArguments="x:Int32">[scoreActuel]</InArgument>
+                                                                      </Assign.Value>
+                                                                    </Assign>
+                                                                    <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_748">
+                                                                      <Assign.To>
+                                                                        <OutArgument x:TypeArguments="x:String">[typeNormalise]</OutArgument>
+                                                                      </Assign.To>
+                                                                      <Assign.Value>
+                                                                        <InArgument x:TypeArguments="x:String">[CurrentRow("Désignation métier").ToString()]</InArgument>
+                                                                      </Assign.Value>
+                                                                    </Assign>
+                                                                  </Sequence>
+                                                                </Sequence>
+                                                              </If.Then>
+                                                              <If.Else>
+                                                                <Sequence sap2010:WorkflowViewState.IdRef="Sequence_1657" />
+                                                              </If.Else>
+                                                            </If>
+                                                          </Sequence>
                                                         </Sequence>
-                                                      </ui:CommentOut.Body>
-                                                    </ui:CommentOut>
-                                                    <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="486,166" sap2010:WorkflowViewState.IdRef="Assign_79">
+                                                      </If.Then>
+                                                      <If.Else>
+                                                        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="556,90" sap2010:WorkflowViewState.IdRef="Sequence_1660">
+                                                          <sap:WorkflowViewStateService.ViewState>
+                                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                            </scg:Dictionary>
+                                                          </sap:WorkflowViewStateService.ViewState>
+                                                        </Sequence>
+                                                      </If.Else>
+                                                    </If>
+                                                  </Sequence>
+                                                </ActivityAction>
+                                              </ui:ForEachRow.Body>
+                                            </ui:ForEachRow>
+                                            <If Condition="[nbMatches = 0]" DisplayName="If" sap:VirtualizedContainerService.HintSize="594,10065" sap2010:WorkflowViewState.IdRef="If_351">
+                                              <If.Then>
+                                                <Sequence sap2010:WorkflowViewState.IdRef="Sequence_1663">
+                                                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="592,226" sap2010:WorkflowViewState.IdRef="Sequence_1662">
+                                                    <sap:WorkflowViewStateService.ViewState>
+                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                      </scg:Dictionary>
+                                                    </sap:WorkflowViewStateService.ViewState>
+                                                    <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="558,166" sap2010:WorkflowViewState.IdRef="Assign_749">
                                                       <Assign.To>
-                                                        <OutArgument x:TypeArguments="x:String">[emailBody]</OutArgument>
+                                                        <OutArgument x:TypeArguments="x:String">[typeNormalise]</OutArgument>
                                                       </Assign.To>
                                                       <Assign.Value>
-                                                        <InArgument x:TypeArguments="x:String">[emailBody &amp; Environment.NewLine &amp; ocrText]</InArgument>
+                                                        <InArgument x:TypeArguments="x:String">[typeVerre]</InArgument>
                                                       </Assign.Value>
                                                     </Assign>
                                                   </Sequence>
                                                 </Sequence>
                                               </If.Then>
                                               <If.Else>
-                                                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="554,90" sap2010:WorkflowViewState.IdRef="Sequence_143">
-                                                  <sap:WorkflowViewStateService.ViewState>
-                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                    </scg:Dictionary>
-                                                  </sap:WorkflowViewStateService.ViewState>
+                                                <Sequence sap2010:WorkflowViewState.IdRef="Sequence_1681">
+                                                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="592,9700" sap2010:WorkflowViewState.IdRef="Sequence_1680">
+                                                    <sap:WorkflowViewStateService.ViewState>
+                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                      </scg:Dictionary>
+                                                    </sap:WorkflowViewStateService.ViewState>
+                                                    <If Condition="[nbMatches &gt; 1 AndAlso meilleurScore &lt; 30]" DisplayName="If" sap:VirtualizedContainerService.HintSize="558,766" sap2010:WorkflowViewState.IdRef="If_347">
+                                                      <If.Then>
+                                                        <Sequence sap2010:WorkflowViewState.IdRef="Sequence_1665">
+                                                          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,401" sap2010:WorkflowViewState.IdRef="Sequence_1664">
+                                                            <sap:WorkflowViewStateService.ViewState>
+                                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                              </scg:Dictionary>
+                                                            </sap:WorkflowViewStateService.ViewState>
+                                                            <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_750">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:Boolean">[matchingAmbigu]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                            <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_751">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:String">[raisonAnomalie]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:String">["Terme client ambigu ou contexte insuffisant"]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                          </Sequence>
+                                                        </Sequence>
+                                                      </If.Then>
+                                                      <If.Else>
+                                                        <Sequence sap2010:WorkflowViewState.IdRef="Sequence_1667">
+                                                          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_1666">
+                                                            <sap:WorkflowViewStateService.ViewState>
+                                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                              </scg:Dictionary>
+                                                            </sap:WorkflowViewStateService.ViewState>
+                                                            <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_752">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:Boolean">[matchingAmbigu]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                          </Sequence>
+                                                        </Sequence>
+                                                      </If.Else>
+                                                    </If>
+                                                    <If Condition="[matchingAmbigu]" DisplayName="If" sap:VirtualizedContainerService.HintSize="558,8874" sap2010:WorkflowViewState.IdRef="If_350">
+                                                      <If.Then>
+                                                        <Sequence sap2010:WorkflowViewState.IdRef="Sequence_1669">
+                                                          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="556,174" sap2010:WorkflowViewState.IdRef="Sequence_1668">
+                                                            <sap:WorkflowViewStateService.ViewState>
+                                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                              </scg:Dictionary>
+                                                            </sap:WorkflowViewStateService.ViewState>
+                                                            <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="522,114" sap2010:WorkflowViewState.IdRef="WriteLine_381" Text="[&quot;ANOMALIE : &quot; &amp; raisonAnomalie &amp; &quot; / Terme : &quot; &amp; typeVerre &amp; &quot; / Possibles : &quot; &amp; designationsPossibles]" />
+                                                          </Sequence>
+                                                        </Sequence>
+                                                      </If.Then>
+                                                      <If.Else>
+                                                        <Sequence sap2010:WorkflowViewState.IdRef="Sequence_1679">
+                                                          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="556,8570" sap2010:WorkflowViewState.IdRef="Sequence_1678">
+                                                            <sap:WorkflowViewStateService.ViewState>
+                                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                              </scg:Dictionary>
+                                                            </sap:WorkflowViewStateService.ViewState>
+                                                            <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dtProduits]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="522,1384" sap2010:WorkflowViewState.IdRef="ForEachRow_45">
+                                                              <ui:ForEachRow.Body>
+                                                                <ActivityAction x:TypeArguments="sd2:DataRow">
+                                                                  <ActivityAction.Argument>
+                                                                    <DelegateInArgument x:TypeArguments="sd2:DataRow" Name="CurrentRow" />
+                                                                  </ActivityAction.Argument>
+                                                                  <Sequence DisplayName="" sap2010:WorkflowViewState.IdRef="Sequence_1674">
+                                                                    <If Condition="[((((((((((((((((((((((((((((((((((((((CurrentRow(&quot;Désignation&quot;).ToString().ToLower().Contains(typeNormalise.ToLower())))))))))))))))))))) AndAlso (((((((((((((((((((CurrentRow(&quot;Epais.&quot;).ToString().Contains(epaisseur)))))))))))))))))))))))))))))))))))))))]" DisplayName="If" sap:VirtualizedContainerService.HintSize="486,1142" sap2010:WorkflowViewState.IdRef="If_348">
+                                                                      <If.Then>
+                                                                        <Sequence sap2010:WorkflowViewState.IdRef="Sequence_1672">
+                                                                          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="484,839" sap2010:WorkflowViewState.IdRef="Sequence_1671">
+                                                                            <sap:WorkflowViewStateService.ViewState>
+                                                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                              </scg:Dictionary>
+                                                                            </sap:WorkflowViewStateService.ViewState>
+                                                                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,779" sap2010:WorkflowViewState.IdRef="Sequence_1670">
+                                                                              <sap:WorkflowViewStateService.ViewState>
+                                                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                                </scg:Dictionary>
+                                                                              </sap:WorkflowViewStateService.ViewState>
+                                                                              <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_753">
+                                                                                <Assign.To>
+                                                                                  <OutArgument x:TypeArguments="x:String">[designationNormalisee]</OutArgument>
+                                                                                </Assign.To>
+                                                                                <Assign.Value>
+                                                                                  <InArgument x:TypeArguments="x:String">[CurrentRow("Désignation").ToString()]</InArgument>
+                                                                                </Assign.Value>
+                                                                              </Assign>
+                                                                              <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_754">
+                                                                                <Assign.To>
+                                                                                  <OutArgument x:TypeArguments="x:String">[prixM2]</OutArgument>
+                                                                                </Assign.To>
+                                                                                <Assign.Value>
+                                                                                  <InArgument x:TypeArguments="x:String">[CurrentRow("prix").ToString()]</InArgument>
+                                                                                </Assign.Value>
+                                                                              </Assign>
+                                                                              <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_755">
+                                                                                <Assign.To>
+                                                                                  <OutArgument x:TypeArguments="x:Boolean">[produitTrouve]</OutArgument>
+                                                                                </Assign.To>
+                                                                                <Assign.Value>
+                                                                                  <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                                                                                </Assign.Value>
+                                                                              </Assign>
+                                                                              <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="416,123" sap2010:WorkflowViewState.IdRef="WriteLine_382" Text="[&quot;Produit trouvé : &quot; &amp; designationNormalisee &amp; &quot; / Prix m² : &quot; &amp; prixM2]" />
+                                                                              <ui:Break DisplayName="Break" sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="Break_22" />
+                                                                            </Sequence>
+                                                                          </Sequence>
+                                                                        </Sequence>
+                                                                      </If.Then>
+                                                                      <If.Else>
+                                                                        <Sequence sap2010:WorkflowViewState.IdRef="Sequence_1673" />
+                                                                      </If.Else>
+                                                                    </If>
+                                                                  </Sequence>
+                                                                </ActivityAction>
+                                                              </ui:ForEachRow.Body>
+                                                            </ui:ForEachRow>
+                                                            <If Condition="[produitTrouve]" DisplayName="If" sap:VirtualizedContainerService.HintSize="522,7126" sap2010:WorkflowViewState.IdRef="If_349">
+                                                              <If.Then>
+                                                                <Sequence sap2010:WorkflowViewState.IdRef="Sequence_1675" />
+                                                              </If.Then>
+                                                              <If.Else>
+                                                                <Sequence sap2010:WorkflowViewState.IdRef="Sequence_1677">
+                                                                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,174" sap2010:WorkflowViewState.IdRef="Sequence_1676">
+                                                                    <sap:WorkflowViewStateService.ViewState>
+                                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                      </scg:Dictionary>
+                                                                    </sap:WorkflowViewStateService.ViewState>
+                                                                    <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="452,114" sap2010:WorkflowViewState.IdRef="WriteLine_383" Text="Produit non trouvé" />
+                                                                  </Sequence>
+                                                                </Sequence>
+                                                              </If.Else>
+                                                            </If>
+                                                          </Sequence>
+                                                        </Sequence>
+                                                      </If.Else>
+                                                    </If>
+                                                  </Sequence>
                                                 </Sequence>
                                               </If.Else>
                                             </If>
+                                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="594,197" sap2010:WorkflowViewState.IdRef="Sequence_1682">
+                                              <sap:WorkflowViewStateService.ViewState>
+                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                </scg:Dictionary>
+                                              </sap:WorkflowViewStateService.ViewState>
+                                              <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="WriteLine_384" Text="Données complètes" />
+                                            </Sequence>
                                           </Sequence>
                                         </Sequence>
-                                      </If.Else>
-                                    </If>
-                                  </Sequence>
-                                </ActivityAction>
-                              </ui:ForEachFileX.Body>
-                            </ui:ForEachFileX>
-                            <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="694,175" sap2010:WorkflowViewState.IdRef="Assign_80">
-                              <Assign.To>
-                                <OutArgument x:TypeArguments="x:String">[emailClient]</OutArgument>
-                              </Assign.To>
-                              <Assign.Value>
-                                <InArgument x:TypeArguments="x:String">[currentMailMessage.From.Address]</InArgument>
-                              </Assign.Value>
-                            </Assign>
-                            <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="694,175" sap2010:WorkflowViewState.IdRef="Assign_81">
-                              <Assign.To>
-                                <OutArgument x:TypeArguments="x:String">[clientNom]</OutArgument>
-                              </Assign.To>
-                              <Assign.Value>
-                                <InArgument x:TypeArguments="x:String">[currentMailMessage.From.DisplayName]</InArgument>
-                              </Assign.Value>
-                            </Assign>
-                            <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="694,123" sap2010:WorkflowViewState.IdRef="WriteLine_80" Text="[&quot;Client : &quot; &amp; clientNom &amp; &quot; / Email : &quot; &amp; emailClient]" />
-                            <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="694,123" sap2010:WorkflowViewState.IdRef="WriteLine_81" Text="[emailBody]" />
-                            <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="694,175" sap2010:WorkflowViewState.IdRef="Assign_82">
-                              <Assign.To>
-                                <OutArgument x:TypeArguments="x:String">[hauteur]</OutArgument>
-                              </Assign.To>
-                              <Assign.Value>
-                                <InArgument x:TypeArguments="x:String">[RegularExpressions.Regex.Match(emailBody, "(?i)hauteur\s*[:=]?\s*(\d+)").Groups(1).Value]</InArgument>
-                              </Assign.Value>
-                            </Assign>
-                            <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="694,175" sap2010:WorkflowViewState.IdRef="Assign_83">
-                              <Assign.To>
-                                <OutArgument x:TypeArguments="x:String">[largeur]</OutArgument>
-                              </Assign.To>
-                              <Assign.Value>
-                                <InArgument x:TypeArguments="x:String">[RegularExpressions.Regex.Match(emailBody, "(?i)largeur\s*[:=]?\s*(\d+)").Groups(1).Value]</InArgument>
-                              </Assign.Value>
-                            </Assign>
-                            <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="694,175" sap2010:WorkflowViewState.IdRef="Assign_84">
-                              <Assign.To>
-                                <OutArgument x:TypeArguments="x:String">[quantite]</OutArgument>
-                              </Assign.To>
-                              <Assign.Value>
-                                <InArgument x:TypeArguments="x:String">[RegularExpressions.Regex.Match(emailBody, "(?i)(quantité|quantite|qte|qté)\s*[:=]?\s*(\d+)").Groups(2).Value]</InArgument>
-                              </Assign.Value>
-                            </Assign>
-                            <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="694,175" sap2010:WorkflowViewState.IdRef="Assign_85">
-                              <Assign.To>
-                                <OutArgument x:TypeArguments="x:String">[epaisseur]</OutArgument>
-                              </Assign.To>
-                              <Assign.Value>
-                                <InArgument x:TypeArguments="x:String">[RegularExpressions.Regex.Match(emailBody, "(?i)(épaisseur|epaisseur|ep)\s*[:=]?\s*(\d+)").Groups(2).Value]</InArgument>
-                              </Assign.Value>
-                            </Assign>
-                            <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="694,175" sap2010:WorkflowViewState.IdRef="Assign_86">
-                              <Assign.To>
-                                <OutArgument x:TypeArguments="x:String">[typeVerre]</OutArgument>
-                              </Assign.To>
-                              <Assign.Value>
-                                <InArgument x:TypeArguments="x:String">[RegularExpressions.Regex.Match(emailBody, "(?i)(type de verre|type verre|verre)\s*[:=]?\s*([A-Za-zÀ-ÿ\s]+)").Groups(2).Value.Trim()]</InArgument>
-                              </Assign.Value>
-                            </Assign>
-                            <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="694,175" sap2010:WorkflowViewState.IdRef="Assign_87">
-                              <Assign.To>
-                                <OutArgument x:TypeArguments="x:Boolean">[donneesCompletes]</OutArgument>
-                              </Assign.To>
-                              <Assign.Value>
-                                <InArgument x:TypeArguments="x:Boolean">[Not String.IsNullOrWhiteSpace(hauteur) AndAlso Not String.IsNullOrWhiteSpace(largeur) AndAlso Not String.IsNullOrWhiteSpace(quantite) AndAlso Not String.IsNullOrWhiteSpace(typeVerre) AndAlso Not String.IsNullOrWhiteSpace(epaisseur)]</InArgument>
-                              </Assign.Value>
-                            </Assign>
-                            <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="694,123" sap2010:WorkflowViewState.IdRef="WriteLine_82" Text="[&quot;Hauteur = &quot; &amp; hauteur]" />
-                            <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="694,123" sap2010:WorkflowViewState.IdRef="WriteLine_83" Text="[&quot;Quantité = &quot; &amp; quantite]" />
-                            <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="694,123" sap2010:WorkflowViewState.IdRef="WriteLine_84" Text="[&quot;Epaisseur = &quot; &amp; epaisseur]" />
-                            <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="694,123" sap2010:WorkflowViewState.IdRef="WriteLine_85" Text="[&quot;Type verre = &quot; &amp; typeVerre]" />
-                            <If Condition="[donneesCompletes]" DisplayName="If" sap:VirtualizedContainerService.HintSize="694,14897" sap2010:WorkflowViewState.IdRef="If_36">
-                              <If.Then>
-                                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="628,14510" sap2010:WorkflowViewState.IdRef="Sequence_153">
-                                  <sap:WorkflowViewStateService.ViewState>
-                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                    </scg:Dictionary>
-                                  </sap:WorkflowViewStateService.ViewState>
-                                  <Assign sap:VirtualizedContainerService.HintSize="594,175" sap2010:WorkflowViewState.IdRef="Assign_91">
-                                    <Assign.To>
-                                      <OutArgument x:TypeArguments="x:String">[typeNormalise]</OutArgument>
-                                    </Assign.To>
-                                    <Assign.Value>
-                                      <InArgument x:TypeArguments="x:String">[""]</InArgument>
-                                    </Assign.Value>
-                                  </Assign>
-                                  <Assign sap:VirtualizedContainerService.HintSize="594,175" sap2010:WorkflowViewState.IdRef="Assign_92">
-                                    <Assign.To>
-                                      <OutArgument x:TypeArguments="x:Int32">[nbMatches]</OutArgument>
-                                    </Assign.To>
-                                    <Assign.Value>
-                                      <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
-                                    </Assign.Value>
-                                  </Assign>
-                                  <Assign sap:VirtualizedContainerService.HintSize="594,175" sap2010:WorkflowViewState.IdRef="Assign_93">
-                                    <Assign.To>
-                                      <OutArgument x:TypeArguments="x:Int32">[meilleurScore]</OutArgument>
-                                    </Assign.To>
-                                    <Assign.Value>
-                                      <InArgument x:TypeArguments="x:Int32">[-1]</InArgument>
-                                    </Assign.Value>
-                                  </Assign>
-                                  <Assign sap:VirtualizedContainerService.HintSize="594,175" sap2010:WorkflowViewState.IdRef="Assign_97">
-                                    <Assign.To>
-                                      <OutArgument x:TypeArguments="x:Boolean">[matchingAmbigu]</OutArgument>
-                                    </Assign.To>
-                                    <Assign.Value>
-                                      <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
-                                    </Assign.Value>
-                                  </Assign>
-                                  <Assign sap:VirtualizedContainerService.HintSize="594,175" sap2010:WorkflowViewState.IdRef="Assign_98">
-                                    <Assign.To>
-                                      <OutArgument x:TypeArguments="x:String">[designationsPossibles]</OutArgument>
-                                    </Assign.To>
-                                    <Assign.Value>
-                                      <InArgument x:TypeArguments="x:String">[""]</InArgument>
-                                    </Assign.Value>
-                                  </Assign>
-                                  <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dtSynonymes]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="594,3313" sap2010:WorkflowViewState.IdRef="ForEachRow_7">
-                                    <ui:ForEachRow.Body>
-                                      <ActivityAction x:TypeArguments="sd2:DataRow">
-                                        <ActivityAction.Argument>
-                                          <DelegateInArgument x:TypeArguments="sd2:DataRow" Name="CurrentRow" />
-                                        </ActivityAction.Argument>
-                                        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="558,3131" sap2010:WorkflowViewState.IdRef="Sequence_164">
+                                      </If.Then>
+                                      <If.Else>
+                                        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="662,317" sap2010:WorkflowViewState.IdRef="Sequence_1687">
                                           <sap:WorkflowViewStateService.ViewState>
                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                             </scg:Dictionary>
                                           </sap:WorkflowViewStateService.ViewState>
-                                          <If Condition="[typeVerre.ToLower.Contains(CurrentRow(&quot;Terme client&quot;).ToString.ToLower)]" sap:VirtualizedContainerService.HintSize="524,3071" sap2010:WorkflowViewState.IdRef="If_39">
-                                            <If.Then>
-                                              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="522,2851" sap2010:WorkflowViewState.IdRef="Sequence_165">
-                                                <sap:WorkflowViewStateService.ViewState>
-                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                  </scg:Dictionary>
-                                                </sap:WorkflowViewStateService.ViewState>
-                                                <Assign sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_94">
-                                                  <Assign.To>
-                                                    <OutArgument x:TypeArguments="x:Int32">[nbMatches]</OutArgument>
-                                                  </Assign.To>
-                                                  <Assign.Value>
-                                                    <InArgument x:TypeArguments="x:Int32">[nbMatches+1]</InArgument>
-                                                  </Assign.Value>
-                                                </Assign>
-                                                <Assign sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_95">
-                                                  <Assign.To>
-                                                    <OutArgument x:TypeArguments="x:String">[designationsPossibles]</OutArgument>
-                                                  </Assign.To>
-                                                  <Assign.Value>
-                                                    <InArgument x:TypeArguments="x:String">[designationsPossibles + CurrentRow("Désignation métier").ToString + " | "]</InArgument>
-                                                  </Assign.Value>
-                                                </Assign>
-                                                <Assign sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_96">
-                                                  <Assign.To>
-                                                    <OutArgument x:TypeArguments="x:Int32">[scoreActuel]</OutArgument>
-                                                  </Assign.To>
-                                                  <Assign.Value>
-                                                    <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
-                                                  </Assign.Value>
-                                                </Assign>
-                                                <If Condition="[CurrentRow(&quot;contexte&quot;).ToString.ToLower.Contains(epaisseur.ToLower)]" sap:VirtualizedContainerService.HintSize="488,455" sap2010:WorkflowViewState.IdRef="If_41">
-                                                  <If.Then>
-                                                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_170">
-                                                      <sap:WorkflowViewStateService.ViewState>
-                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                        </scg:Dictionary>
-                                                      </sap:WorkflowViewStateService.ViewState>
-                                                      <Assign sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_99">
-                                                        <Assign.To>
-                                                          <OutArgument x:TypeArguments="x:Int32">[scoreActuel]</OutArgument>
-                                                        </Assign.To>
-                                                        <Assign.Value>
-                                                          <InArgument x:TypeArguments="x:Int32">[scoreActuel+30]</InArgument>
-                                                        </Assign.Value>
-                                                      </Assign>
-                                                    </Sequence>
-                                                  </If.Then>
-                                                  <If.Else>
-                                                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_175">
-                                                      <sap:WorkflowViewStateService.ViewState>
-                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                        </scg:Dictionary>
-                                                      </sap:WorkflowViewStateService.ViewState>
-                                                    </Sequence>
-                                                  </If.Else>
-                                                </If>
-                                                <If Condition="[emailBody.ToLower.Contains(&quot;trempé&quot;) OrElse emailBody.ToLower.Contains(&quot;trempe&quot;) OrElse emailBody.ToLower.Contains(&quot;securit&quot;) OrElse emailBody.ToLower.Contains(&quot;sécurit&quot;)]" sap:VirtualizedContainerService.HintSize="488,735" sap2010:WorkflowViewState.IdRef="If_42">
-                                                  <If.Then>
-                                                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,506" sap2010:WorkflowViewState.IdRef="Sequence_171">
-                                                      <sap:WorkflowViewStateService.ViewState>
-                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                        </scg:Dictionary>
-                                                      </sap:WorkflowViewStateService.ViewState>
-                                                      <If Condition="[CurrentRow(&quot;contexte&quot;).ToString.ToLower.Contains(&quot;securit&quot;) OrElse CurrentRow(&quot;contexte&quot;).ToString.ToLower.Contains(&quot;sécurit&quot;) OrElse CurrentRow(&quot;contexte&quot;).ToString.ToLower.Contains(&quot;trempe&quot;) OrElse CurrentRow(&quot;contexte&quot;).ToString.ToLower.Contains(&quot;trempé&quot;)]" sap:VirtualizedContainerService.HintSize="452,446" sap2010:WorkflowViewState.IdRef="If_44">
-                                                        <If.Then>
-                                                          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_172">
-                                                            <sap:WorkflowViewStateService.ViewState>
-                                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                              </scg:Dictionary>
-                                                            </sap:WorkflowViewStateService.ViewState>
-                                                            <Assign sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_100">
-                                                              <Assign.To>
-                                                                <OutArgument x:TypeArguments="x:Int32">[scoreActuel]</OutArgument>
-                                                              </Assign.To>
-                                                              <Assign.Value>
-                                                                <InArgument x:TypeArguments="x:Int32">[scoreActuel+30]</InArgument>
-                                                              </Assign.Value>
-                                                            </Assign>
-                                                          </Sequence>
-                                                        </If.Then>
-                                                        <If.Else>
-                                                          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_173">
-                                                            <sap:WorkflowViewStateService.ViewState>
-                                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                              </scg:Dictionary>
-                                                            </sap:WorkflowViewStateService.ViewState>
-                                                          </Sequence>
-                                                        </If.Else>
-                                                      </If>
-                                                    </Sequence>
-                                                  </If.Then>
-                                                  <If.Else>
-                                                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,90" sap2010:WorkflowViewState.IdRef="Sequence_174">
-                                                      <sap:WorkflowViewStateService.ViewState>
-                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                        </scg:Dictionary>
-                                                      </sap:WorkflowViewStateService.ViewState>
-                                                    </Sequence>
-                                                  </If.Else>
-                                                </If>
-                                                <If Condition="[(emailBody.ToLower.Contains(&quot;clair&quot;) AndAlso CurrentRow(&quot;contexte&quot;).ToString.ToLower.Contains(&quot;clair&quot;)) OrElse (emailBody.ToLower.Contains(&quot;bronze&quot;) AndAlso CurrentRow(&quot;contexte&quot;).ToString.ToLower.Contains(&quot;bronze&quot;)) OrElse (emailBody.ToLower.Contains(&quot;gris&quot;) AndAlso CurrentRow(&quot;contexte&quot;).ToString.ToLower.Contains(&quot;gris&quot;))]" sap:VirtualizedContainerService.HintSize="488,455" sap2010:WorkflowViewState.IdRef="If_46">
-                                                  <If.Then>
-                                                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_178">
-                                                      <sap:WorkflowViewStateService.ViewState>
-                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                        </scg:Dictionary>
-                                                      </sap:WorkflowViewStateService.ViewState>
-                                                      <Assign sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_101">
-                                                        <Assign.To>
-                                                          <OutArgument x:TypeArguments="x:Int32">[scoreActuel]</OutArgument>
-                                                        </Assign.To>
-                                                        <Assign.Value>
-                                                          <InArgument x:TypeArguments="x:Int32">[scoreActuel+20]</InArgument>
-                                                        </Assign.Value>
-                                                      </Assign>
-                                                    </Sequence>
-                                                  </If.Then>
-                                                  <If.Else>
-                                                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_179">
-                                                      <sap:WorkflowViewStateService.ViewState>
-                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                        </scg:Dictionary>
-                                                      </sap:WorkflowViewStateService.ViewState>
-                                                    </Sequence>
-                                                  </If.Else>
-                                                </If>
-                                                <If Condition="[scoreActuel &gt; meilleurScore]" sap:VirtualizedContainerService.HintSize="488,621" sap2010:WorkflowViewState.IdRef="If_47">
-                                                  <If.Then>
-                                                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,401" sap2010:WorkflowViewState.IdRef="Sequence_180">
-                                                      <sap:WorkflowViewStateService.ViewState>
-                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                        </scg:Dictionary>
-                                                      </sap:WorkflowViewStateService.ViewState>
-                                                      <Assign sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_103">
-                                                        <Assign.To>
-                                                          <OutArgument x:TypeArguments="x:Int32">[meilleurScore]</OutArgument>
-                                                        </Assign.To>
-                                                        <Assign.Value>
-                                                          <InArgument x:TypeArguments="x:Int32">[scoreActuel]</InArgument>
-                                                        </Assign.Value>
-                                                      </Assign>
-                                                      <Assign sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_102">
-                                                        <Assign.To>
-                                                          <OutArgument x:TypeArguments="x:String">[typeNormalise]</OutArgument>
-                                                        </Assign.To>
-                                                        <Assign.Value>
-                                                          <InArgument x:TypeArguments="x:String">[CurrentRow("Désignation métier").ToString]</InArgument>
-                                                        </Assign.Value>
-                                                      </Assign>
-                                                    </Sequence>
-                                                  </If.Then>
-                                                  <If.Else>
-                                                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_181">
-                                                      <sap:WorkflowViewStateService.ViewState>
-                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                        </scg:Dictionary>
-                                                      </sap:WorkflowViewStateService.ViewState>
-                                                    </Sequence>
-                                                  </If.Else>
-                                                </If>
-                                              </Sequence>
-                                            </If.Then>
-                                            <If.Else>
-                                              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="522,90" sap2010:WorkflowViewState.IdRef="Sequence_166">
-                                                <sap:WorkflowViewStateService.ViewState>
-                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                  </scg:Dictionary>
-                                                </sap:WorkflowViewStateService.ViewState>
-                                              </Sequence>
-                                            </If.Else>
-                                          </If>
+                                          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="628,257" sap2010:WorkflowViewState.IdRef="Sequence_1686">
+                                            <sap:WorkflowViewStateService.ViewState>
+                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                              </scg:Dictionary>
+                                            </sap:WorkflowViewStateService.ViewState>
+                                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="594,197" sap2010:WorkflowViewState.IdRef="Sequence_1685">
+                                              <sap:WorkflowViewStateService.ViewState>
+                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                </scg:Dictionary>
+                                              </sap:WorkflowViewStateService.ViewState>
+                                              <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="WriteLine_385" Text="Données manquantes" />
+                                            </Sequence>
+                                          </Sequence>
                                         </Sequence>
-                                      </ActivityAction>
-                                    </ui:ForEachRow.Body>
-                                  </ui:ForEachRow>
-                                  <If Condition="[nbMatches=0]" sap:VirtualizedContainerService.HintSize="594,10065" sap2010:WorkflowViewState.IdRef="If_48">
-                                    <If.Then>
-                                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="592,226" sap2010:WorkflowViewState.IdRef="Sequence_182">
-                                        <sap:WorkflowViewStateService.ViewState>
-                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                          </scg:Dictionary>
-                                        </sap:WorkflowViewStateService.ViewState>
-                                        <Assign sap:VirtualizedContainerService.HintSize="558,166" sap2010:WorkflowViewState.IdRef="Assign_104">
-                                          <Assign.To>
-                                            <OutArgument x:TypeArguments="x:String">[typeNormalise]</OutArgument>
-                                          </Assign.To>
-                                          <Assign.Value>
-                                            <InArgument x:TypeArguments="x:String">[typeVerre]</InArgument>
-                                          </Assign.Value>
-                                        </Assign>
-                                      </Sequence>
-                                    </If.Then>
-                                    <If.Else>
-                                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="592,9700" sap2010:WorkflowViewState.IdRef="Sequence_183">
-                                        <sap:WorkflowViewStateService.ViewState>
-                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                          </scg:Dictionary>
-                                        </sap:WorkflowViewStateService.ViewState>
-                                        <If Condition="[nbMatches &gt; 1 AndAlso meilleurScore &lt; 30]" sap:VirtualizedContainerService.HintSize="558,766" sap2010:WorkflowViewState.IdRef="If_49">
-                                          <If.Then>
-                                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,401" sap2010:WorkflowViewState.IdRef="Sequence_184">
-                                              <sap:WorkflowViewStateService.ViewState>
-                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                </scg:Dictionary>
-                                              </sap:WorkflowViewStateService.ViewState>
-                                              <Assign sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_105">
-                                                <Assign.To>
-                                                  <OutArgument x:TypeArguments="x:Boolean">[matchingAmbigu]</OutArgument>
-                                                </Assign.To>
-                                                <Assign.Value>
-                                                  <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
-                                                </Assign.Value>
-                                              </Assign>
-                                              <Assign sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_106">
-                                                <Assign.To>
-                                                  <OutArgument x:TypeArguments="x:String">[raisonAnomalie]</OutArgument>
-                                                </Assign.To>
-                                                <Assign.Value>
-                                                  <InArgument x:TypeArguments="x:String">["Terme client ambigu ou contexte insuffisant"]</InArgument>
-                                                </Assign.Value>
-                                              </Assign>
-                                            </Sequence>
-                                          </If.Then>
-                                          <If.Else>
-                                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_185">
-                                              <sap:WorkflowViewStateService.ViewState>
-                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                </scg:Dictionary>
-                                              </sap:WorkflowViewStateService.ViewState>
-                                              <Assign sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_107">
-                                                <Assign.To>
-                                                  <OutArgument x:TypeArguments="x:Boolean">[matchingAmbigu]</OutArgument>
-                                                </Assign.To>
-                                                <Assign.Value>
-                                                  <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
-                                                </Assign.Value>
-                                              </Assign>
-                                            </Sequence>
-                                          </If.Else>
-                                        </If>
-                                        <If Condition="[matchingAmbigu]" sap:VirtualizedContainerService.HintSize="558,8874" sap2010:WorkflowViewState.IdRef="If_50">
-                                          <If.Then>
-                                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="556,174" sap2010:WorkflowViewState.IdRef="Sequence_186">
-                                              <sap:WorkflowViewStateService.ViewState>
-                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                </scg:Dictionary>
-                                              </sap:WorkflowViewStateService.ViewState>
-                                              <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="522,114" sap2010:WorkflowViewState.IdRef="WriteLine_92" Text="[&quot;ANOMALIE : &quot; + raisonAnomalie + &quot; / Terme : &quot; + typeVerre + &quot; / Possibles : &quot; + designationsPossibles]" />
-                                            </Sequence>
-                                          </If.Then>
-                                          <If.Else>
-                                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="556,8570" sap2010:WorkflowViewState.IdRef="Sequence_187">
-                                              <sap:WorkflowViewStateService.ViewState>
-                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                </scg:Dictionary>
-                                              </sap:WorkflowViewStateService.ViewState>
-                                              <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dtProduits]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="522,1384" sap2010:WorkflowViewState.IdRef="ForEachRow_6">
-                                                <ui:ForEachRow.Body>
-                                                  <ActivityAction x:TypeArguments="sd2:DataRow">
-                                                    <ActivityAction.Argument>
-                                                      <DelegateInArgument x:TypeArguments="sd2:DataRow" Name="CurrentRow" />
-                                                    </ActivityAction.Argument>
-                                                    <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="520,1202" sap2010:WorkflowViewState.IdRef="Sequence_151">
-                                                      <sap:WorkflowViewStateService.ViewState>
-                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                        </scg:Dictionary>
-                                                      </sap:WorkflowViewStateService.ViewState>
-                                                      <If Condition="[CurrentRow(&quot;Désignation&quot;).ToString.ToLower.Contains(typeNormalise.ToLower) AndAlso CurrentRow(&quot;Epais.&quot;).ToString.Contains(epaisseur)]" DisplayName="If" sap:VirtualizedContainerService.HintSize="486,1142" sap2010:WorkflowViewState.IdRef="If_35">
-                                                        <If.Then>
-                                                          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="484,839" sap2010:WorkflowViewState.IdRef="Sequence_148">
-                                                            <sap:WorkflowViewStateService.ViewState>
-                                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                              </scg:Dictionary>
-                                                            </sap:WorkflowViewStateService.ViewState>
-                                                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,779" sap2010:WorkflowViewState.IdRef="Sequence_147">
-                                                              <sap:WorkflowViewStateService.ViewState>
-                                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                                </scg:Dictionary>
-                                                              </sap:WorkflowViewStateService.ViewState>
-                                                              <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_88">
-                                                                <Assign.To>
-                                                                  <OutArgument x:TypeArguments="x:String">[designationNormalisee]</OutArgument>
-                                                                </Assign.To>
-                                                                <Assign.Value>
-                                                                  <InArgument x:TypeArguments="x:String">[CurrentRow("Désignation").ToString()]</InArgument>
-                                                                </Assign.Value>
-                                                              </Assign>
-                                                              <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_89">
-                                                                <Assign.To>
-                                                                  <OutArgument x:TypeArguments="x:String">[prixM2]</OutArgument>
-                                                                </Assign.To>
-                                                                <Assign.Value>
-                                                                  <InArgument x:TypeArguments="x:String">[CurrentRow("prix").ToString()]</InArgument>
-                                                                </Assign.Value>
-                                                              </Assign>
-                                                              <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_90">
-                                                                <Assign.To>
-                                                                  <OutArgument x:TypeArguments="x:Boolean">[produitTrouve]</OutArgument>
-                                                                </Assign.To>
-                                                                <Assign.Value>
-                                                                  <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
-                                                                </Assign.Value>
-                                                              </Assign>
-                                                              <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="416,123" sap2010:WorkflowViewState.IdRef="WriteLine_86" Text="[&quot;Produit trouvé : &quot; &amp; designationNormalisee &amp; &quot; / Prix m² : &quot; &amp; prixM2]" />
-                                                              <ui:Break sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="Break_3" />
-                                                            </Sequence>
-                                                          </Sequence>
-                                                        </If.Then>
-                                                        <If.Else>
-                                                          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="484,173" sap2010:WorkflowViewState.IdRef="Sequence_150">
-                                                            <sap:WorkflowViewStateService.ViewState>
-                                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                              </scg:Dictionary>
-                                                            </sap:WorkflowViewStateService.ViewState>
-                                                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,113" sap2010:WorkflowViewState.IdRef="Sequence_149">
-                                                              <sap:WorkflowViewStateService.ViewState>
-                                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                                </scg:Dictionary>
-                                                              </sap:WorkflowViewStateService.ViewState>
-                                                            </Sequence>
-                                                          </Sequence>
-                                                        </If.Else>
-                                                      </If>
-                                                    </Sequence>
-                                                  </ActivityAction>
-                                                </ui:ForEachRow.Body>
-                                              </ui:ForEachRow>
-                                              <If Condition="[produitTrouve]" sap:VirtualizedContainerService.HintSize="522,7126" sap2010:WorkflowViewState.IdRef="If_40">
-                                                <If.Then>
-                                                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,6822" sap2010:WorkflowViewState.IdRef="Sequence_167">
-                                                    <sap:WorkflowViewStateService.ViewState>
-                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                      </scg:Dictionary>
-                                                    </sap:WorkflowViewStateService.ViewState>
-                                                    <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="452,123" sap2010:WorkflowViewState.IdRef="WriteLine_90" Text="[&quot;Produit trouvé : &quot; + designationNormalisee + &quot; / Prix m² : &quot; + prixM2]" />
-                                                    <Assign sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_108">
-                                                      <Assign.To>
-                                                        <OutArgument x:TypeArguments="x:Double">[largeurDouble]</OutArgument>
-                                                      </Assign.To>
-                                                      <Assign.Value>
-                                                        <InArgument x:TypeArguments="x:Double">[CDbl(largeur)]</InArgument>
-                                                      </Assign.Value>
-                                                    </Assign>
-                                                    <Assign sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_109">
-                                                      <Assign.To>
-                                                        <OutArgument x:TypeArguments="x:Double">[hauteurDouble]</OutArgument>
-                                                      </Assign.To>
-                                                      <Assign.Value>
-                                                        <InArgument x:TypeArguments="x:Double">[CDbl(hauteur)]</InArgument>
-                                                      </Assign.Value>
-                                                    </Assign>
-                                                    <Assign sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_110">
-                                                      <Assign.To>
-                                                        <OutArgument x:TypeArguments="x:Int32">[quantiteInt]</OutArgument>
-                                                      </Assign.To>
-                                                      <Assign.Value>
-                                                        <InArgument x:TypeArguments="x:Int32">[CInt(quantite)]</InArgument>
-                                                      </Assign.Value>
-                                                    </Assign>
-                                                    <Assign sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_111">
-                                                      <Assign.To>
-                                                        <OutArgument x:TypeArguments="x:Double">[prixM2Double]</OutArgument>
-                                                      </Assign.To>
-                                                      <Assign.Value>
-                                                        <InArgument x:TypeArguments="x:Double">[CDbl(prixM2)]</InArgument>
-                                                      </Assign.Value>
-                                                    </Assign>
-                                                    <Assign sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_112">
-                                                      <Assign.To>
-                                                        <OutArgument x:TypeArguments="x:Double">[surfaceM2]</OutArgument>
-                                                      </Assign.To>
-                                                      <Assign.Value>
-                                                        <InArgument x:TypeArguments="x:Double">[(largeurDouble * hauteurDouble) / 1000000]</InArgument>
-                                                      </Assign.Value>
-                                                    </Assign>
-                                                    <Assign sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_113">
-                                                      <Assign.To>
-                                                        <OutArgument x:TypeArguments="x:Double">[montantHT]</OutArgument>
-                                                      </Assign.To>
-                                                      <Assign.Value>
-                                                        <InArgument x:TypeArguments="x:Double">[surfaceM2 * quantiteInt * prixM2Double]</InArgument>
-                                                      </Assign.Value>
-                                                    </Assign>
-                                                    <Assign sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_114">
-                                                      <Assign.To>
-                                                        <OutArgument x:TypeArguments="x:Double">[tva]</OutArgument>
-                                                      </Assign.To>
-                                                      <Assign.Value>
-                                                        <InArgument x:TypeArguments="x:Double">[montantHT * 0.19]</InArgument>
-                                                      </Assign.Value>
-                                                    </Assign>
-                                                    <Assign sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_115">
-                                                      <Assign.To>
-                                                        <OutArgument x:TypeArguments="x:Double">[montantTTC]</OutArgument>
-                                                      </Assign.To>
-                                                      <Assign.Value>
-                                                        <InArgument x:TypeArguments="x:Double">[montantHT + tva]</InArgument>
-                                                      </Assign.Value>
-                                                    </Assign>
-                                                    <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="452,123" sap2010:WorkflowViewState.IdRef="WriteLine_94" Text="[&quot;Devis calculé : HT=&quot; + montantHT.ToString + &quot; TVA=&quot; + tva.ToString + &quot; TTC=&quot; + montantTTC.ToString]" />
-                                                    <Assign sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_116">
-                                                      <Assign.To>
-                                                        <OutArgument x:TypeArguments="x:String">[idCommande]</OutArgument>
-                                                      </Assign.To>
-                                                      <Assign.Value>
-                                                        <InArgument x:TypeArguments="x:String">["CMD-" + Now.ToString("yyyyMMdd-HHmmss")]</InArgument>
-                                                      </Assign.Value>
-                                                    </Assign>
-                                                    <Assign sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_117">
-                                                      <Assign.To>
-                                                        <OutArgument x:TypeArguments="x:String">[cheminModeleDevis]</OutArgument>
-                                                      </Assign.To>
-                                                      <Assign.Value>
-                                                        <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(Environment.CurrentDirectory, "Templates", "modele_devis.xlsx")]</InArgument>
-                                                      </Assign.Value>
-                                                    </Assign>
-                                                    <Assign sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_118">
-                                                      <Assign.To>
-                                                        <OutArgument x:TypeArguments="x:String">[cheminDevisExcel]</OutArgument>
-                                                      </Assign.To>
-                                                      <Assign.Value>
-                                                        <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(Environment.CurrentDirectory, "Output", "Devis_" + idCommande + ".xlsx")]</InArgument>
-                                                      </Assign.Value>
-                                                    </Assign>
-                                                    <Assign sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_119">
-                                                      <Assign.To>
-                                                        <OutArgument x:TypeArguments="x:String">[cheminDevisPDF]</OutArgument>
-                                                      </Assign.To>
-                                                      <Assign.Value>
-                                                        <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(Environment.CurrentDirectory, "Output", "Devis_" + idCommande + ".pdf")]</InArgument>
-                                                      </Assign.Value>
-                                                    </Assign>
-                                                    <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Folder" sap:VirtualizedContainerService.HintSize="452,123" sap2010:WorkflowViewState.IdRef="CreateDirectory_7" Path="[System.IO.Path.Combine(Environment.CurrentDirectory, &quot;Output&quot;)]" />
-                                                    <ui:CopyFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[cheminDevisExcel]" DisplayName="Copy File" sap:VirtualizedContainerService.HintSize="452,224" sap2010:WorkflowViewState.IdRef="CopyFile_1" Overwrite="True" Path="[cheminModeleDevis]" />
-                                                    <ueab:ExcelApplicationCard DisplayName="Use Excel File" sap:VirtualizedContainerService.HintSize="452,4069" sap2010:WorkflowViewState.IdRef="ExcelApplicationCard_8" ResizeWindow="None" WorkbookPath="[cheminDevisExcel]">
-                                                      <ueab:ExcelApplicationCard.Body>
-                                                        <ActivityAction x:TypeArguments="ue:IWorkbookQuickHandle">
-                                                          <ActivityAction.Argument>
-                                                            <DelegateInArgument x:TypeArguments="ue:IWorkbookQuickHandle" Name="Excel" />
-                                                          </ActivityAction.Argument>
-                                                          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,3849" sap2010:WorkflowViewState.IdRef="Sequence_188">
-                                                            <sap:WorkflowViewStateService.ViewState>
-                                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                              </scg:Dictionary>
-                                                            </sap:WorkflowViewStateService.ViewState>
-                                                            <ueab:WriteCellX Cell="[Excel.Sheet(&quot;Excel_editable&quot;).Cell(&quot;F1&quot;)]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,222" sap2010:WorkflowViewState.IdRef="WriteCellX_1" Value="[&quot;Devis N° &quot; + idCommande]" />
-                                                            <ueab:WriteCellX Cell="[Excel.Sheet(&quot;Excel_editable&quot;).Cell(&quot;F4&quot;)]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,222" sap2010:WorkflowViewState.IdRef="WriteCellX_2" Value="[&quot;Edité à Tunis le &quot; + Now.ToString(&quot;dd/MM/yyyy&quot;)]" />
-                                                            <ueab:WriteCellX Cell="[Excel.Sheet(&quot;Excel_editable&quot;).Cell(&quot;G7&quot;)]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,222" sap2010:WorkflowViewState.IdRef="WriteCellX_3" Value="[clientNom]" />
-                                                            <ueab:WriteCellX Cell="[Excel.Sheet(&quot;Excel_editable&quot;).Cell(&quot;G8&quot;)]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,222" sap2010:WorkflowViewState.IdRef="WriteCellX_4" Value="[emailClient]" />
-                                                            <ueab:WriteCellX Cell="[Excel.Sheet(&quot;Excel_editable&quot;).Cell(&quot;C9&quot;)]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,222" sap2010:WorkflowViewState.IdRef="WriteCellX_5" Value="[Now.ToString(&quot;dd/MM/yyyy&quot;)]" />
-                                                            <ueab:WriteCellX Cell="[Excel.Sheet(&quot;Excel_editable&quot;).Cell(&quot;C10&quot;)]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,222" sap2010:WorkflowViewState.IdRef="WriteCellX_6" Value="[emailClient]" />
-                                                            <ueab:WriteCellX Cell="[Excel.Sheet(&quot;Excel_editable&quot;).Cell(&quot;C13&quot;)]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,222" sap2010:WorkflowViewState.IdRef="WriteCellX_8" Value="[idCommande]" />
-                                                            <ueab:WriteCellX Cell="[Excel.Sheet(&quot;Excel_editable&quot;).Cell(&quot;A17&quot;)]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,222" sap2010:WorkflowViewState.IdRef="WriteCellX_9" Value="[quantite]" />
-                                                            <ueab:WriteCellX Cell="[Excel.Sheet(&quot;Excel_editable&quot;).Cell(&quot;C17&quot;)]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,222" sap2010:WorkflowViewState.IdRef="WriteCellX_10" Value="[designationNormalisee]" />
-                                                            <ueab:WriteCellX Cell="[Excel.Sheet(&quot;Excel_editable&quot;).Cell(&quot;I17&quot;)]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,222" sap2010:WorkflowViewState.IdRef="WriteCellX_11" Value="[largeur]" />
-                                                            <ueab:WriteCellX Cell="[Excel.Sheet(&quot;Excel_editable&quot;).Cell(&quot;J17&quot;)]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,222" sap2010:WorkflowViewState.IdRef="WriteCellX_12" Value="[hauteur]" />
-                                                            <ueab:WriteCellX Cell="[Excel.Sheet(&quot;Excel_editable&quot;).Cell(&quot;K17&quot;)]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,222" sap2010:WorkflowViewState.IdRef="WriteCellX_13" Value="[surfaceM2.ToString(&quot;0.00&quot;)]" />
-                                                            <ueab:WriteCellX Cell="[Excel.Sheet(&quot;Excel_editable&quot;).Cell(&quot;C24&quot;)]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,222" sap2010:WorkflowViewState.IdRef="WriteCellX_14" Value="[montantHT.ToString(&quot;0.00&quot;)]" />
-                                                            <ueab:WriteCellX Cell="[Excel.Sheet(&quot;Excel_editable&quot;).Cell(&quot;C25&quot;)]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,222" sap2010:WorkflowViewState.IdRef="WriteCellX_15" Value="[tva.ToString(&quot;0.00&quot;)]" />
-                                                            <ueab:WriteCellX Cell="[Excel.Sheet(&quot;Excel_editable&quot;).Cell(&quot;C26&quot;)]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,222" sap2010:WorkflowViewState.IdRef="WriteCellX_16" Value="[montantTTC.ToString(&quot;0.00&quot;)]" />
-                                                            <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="416,123" sap2010:WorkflowViewState.IdRef="WriteLine_95" Text="[&quot;Devis Excel généré : &quot; + cheminDevisExcel]" />
-                                                            <ueab:SaveAsPdfX EndPage="{x:Null}" StartPage="{x:Null}" DestinationPdfPath="[cheminDevisPDF]" DisplayName="Save Excel File As PDF" sap:VirtualizedContainerService.HintSize="416,222" sap2010:WorkflowViewState.IdRef="SaveAsPdfX_1" SaveQuality="StandardQuality" Workbook="[Excel]" />
-                                                            <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="WriteLine_96" Text="[&quot;Devis PDF généré : &quot; + cheminDevisPDF]" />
-                                                          </Sequence>
-                                                        </ActivityAction>
-                                                      </ueab:ExcelApplicationCard.Body>
-                                                    </ueab:ExcelApplicationCard>
-                                                  </Sequence>
-                                                </If.Then>
-                                                <If.Else>
-                                                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,174" sap2010:WorkflowViewState.IdRef="Sequence_168">
-                                                    <sap:WorkflowViewStateService.ViewState>
-                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                      </scg:Dictionary>
-                                                    </sap:WorkflowViewStateService.ViewState>
-                                                    <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="452,114" sap2010:WorkflowViewState.IdRef="WriteLine_93" Text="Produit non trouvé" />
-                                                  </Sequence>
-                                                </If.Else>
-                                              </If>
-                                            </Sequence>
-                                          </If.Else>
-                                        </If>
-                                      </Sequence>
-                                    </If.Else>
-                                  </If>
-                                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="594,197" sap2010:WorkflowViewState.IdRef="Sequence_152">
-                                    <sap:WorkflowViewStateService.ViewState>
-                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                      </scg:Dictionary>
-                                    </sap:WorkflowViewStateService.ViewState>
-                                    <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="WriteLine_88" Text="Données complètes" />
+                                      </If.Else>
+                                    </If>
                                   </Sequence>
                                 </Sequence>
-                              </If.Then>
-                              <If.Else>
-                                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="628,257" sap2010:WorkflowViewState.IdRef="Sequence_155">
-                                  <sap:WorkflowViewStateService.ViewState>
-                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                    </scg:Dictionary>
-                                  </sap:WorkflowViewStateService.ViewState>
-                                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="594,197" sap2010:WorkflowViewState.IdRef="Sequence_154">
-                                    <sap:WorkflowViewStateService.ViewState>
-                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                      </scg:Dictionary>
-                                    </sap:WorkflowViewStateService.ViewState>
-                                    <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="WriteLine_89" Text="Données manquantes" />
-                                  </Sequence>
-                                </Sequence>
-                              </If.Else>
-                            </If>
-                          </Sequence>
+                              </Sequence>
+                            </If.Else>
+                          </If>
                         </Sequence>
-                      </If.Else>
-                    </If>
+                      </Sequence>
+                    </Sequence>
                   </Sequence>
                 </Sequence>
               </If.Else>
